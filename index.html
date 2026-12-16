@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cargaAmérica – Fretes de caminhão em toda a América do Sul</title>
+  <meta name="description" content="Contrate fretes rodoviários entre os 12 países da América do Sul. Peça cotação, acompanhe a carga e receba com segurança.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="container">
+    <a class="logo" href="#inicio" aria-label="cargaAmérica – início">
+      <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+        <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20"/>
+        <path d="M23 8h7l6 6v4H23z" fill="#fff"/>
+        <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+        <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+      </svg>
+      <span>carga<b>América</b></span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#cobertura">Cobertura</a>
+      <a href="#corredores">Rotas</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#frota">Caminhões</a>
+      <a class="btn btn-contorno" href="#cadastro">Acessar</a>
+      <a class="btn btn-laranja" href="#cotacao">Pedir cotação</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="container">
+      <div>
+        <h1>Seu frete chega a qualquer ponto da América do Sul.</h1>
+        <p class="lead">Conectamos quem tem carga a transportadoras e motoristas verificados nos 12 países do continente, com cotação rápida e rastreamento até a entrega.</p>
+        <div class="acoes">
+          <a class="btn btn-laranja" href="#cotacao">Pedir cotação grátis</a>
+          <a class="btn btn-contorno" href="#cadastro" data-abrir="empresa">Sou transportador</a>
+        </div>
+        <svg class="rota-svg" viewBox="0 0 480 90" role="img" aria-label="Rota de Fortaleza a Santiago passando por São Paulo e Buenos Aires">
+          <path d="M20 60 H150 L220 30 H330 L460 60" fill="none" stroke="#f47b20" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+          <g fill="#fff"><circle cx="20" cy="60" r="8"/><circle cx="150" cy="60" r="8"/><circle cx="330" cy="30" r="8"/><circle cx="460" cy="60" r="8"/></g>
+          <g fill="#f47b20"><circle cx="20" cy="60" r="4"/><circle cx="150" cy="60" r="4"/><circle cx="330" cy="30" r="4"/><circle cx="460" cy="60" r="4"/></g>
+          <g fill="#cfdbee" font-family="Public Sans, Arial, sans-serif" font-size="13" text-anchor="middle">
+            <text x="30" y="85">Fortaleza</text><text x="150" y="85">São Paulo</text><text x="330" y="16">Buenos Aires</text><text x="450" y="85">Santiago</text>
+          </g>
+        </svg>
+      </div>
+
+      <form class="cotacao" id="cotacao" aria-labelledby="titulo-cotacao">
+        <h2 id="titulo-cotacao">Peça sua cotação</h2>
+        <p>Receba propostas de transportadoras em poucas horas.</p>
+        <div class="linha-dupla">
+          <div>
+            <label for="origem">Cidade de origem</label>
+            <input id="origem" name="origem" type="text" placeholder="Ex.: Fortaleza, Brasil" required>
+          </div>
+          <div>
+            <label for="destino">Cidade de destino</label>
+            <input id="destino" name="destino" type="text" placeholder="Ex.: Lima, Peru" required>
+          </div>
+        </div>
+        <div class="linha-dupla">
+          <div>
+            <label for="carga">Tipo de carga</label>
+            <select id="carga" name="carga">
+              <option>Carga seca</option>
+              <option>Refrigerada</option>
+              <option>Granel</option>
+              <option>Carga perigosa</option>
+              <option>Carga excedente</option>
+            </select>
+          </div>
+          <div>
+            <label for="peso">Peso (toneladas)</label>
+            <input id="peso" name="peso" type="number" min="1" step="0.5" placeholder="Ex.: 24" required>
+          </div>
+        </div>
+        <label for="email">E-mail para receber as propostas</label>
+        <input id="email" name="email" type="email" placeholder="voce@empresa.com" required>
+        <button class="btn btn-laranja" type="submit">Pedir cotação</button>
+        <p class="aviso-form" id="aviso" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="secao cinza" id="cobertura">
+    <div class="container">
+      <h2>Cobertura em todos os 12 países da América do Sul</h2>
+      <p class="intro">Rotas terrestres entre as capitais e os principais polos industriais, portos e fronteiras do continente.</p>
+      <div class="paises">
+        <div class="pais base"><strong>Brasil</strong><span>Brasília · sede da operação</span></div>
+        <div class="pais"><strong>Argentina</strong><span>Buenos Aires</span></div>
+        <div class="pais"><strong>Bolívia</strong><span>Sucre · La Paz</span></div>
+        <div class="pais"><strong>Chile</strong><span>Santiago</span></div>
+        <div class="pais"><strong>Colômbia</strong><span>Bogotá</span></div>
+        <div class="pais"><strong>Equador</strong><span>Quito</span></div>
+        <div class="pais"><strong>Guiana</strong><span>Georgetown</span></div>
+        <div class="pais"><strong>Paraguai</strong><span>Assunção</span></div>
+        <div class="pais"><strong>Peru</strong><span>Lima</span></div>
+        <div class="pais"><strong>Suriname</strong><span>Paramaribo</span></div>
+        <div class="pais"><strong>Uruguai</strong><span>Montevidéu</span></div>
+        <div class="pais"><strong>Venezuela</strong><span>Caracas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="corredores">
+    <div class="container">
+      <h2>Rotas mais procuradas</h2>
+      <p class="intro">Alguns dos corredores rodoviários com maior movimento de carga entre os países.</p>
+      <div class="tabela-wrap">
+        <table>
+          <thead><tr><th>Origem</th><th>Destino</th><th>Distância aproximada</th></tr></thead>
+          <tbody>
+            <tr><td>São Paulo (Brasil)</td><td>Buenos Aires (Argentina)</td><td>2.300 km</td></tr>
+            <tr><td>São Paulo (Brasil)</td><td>Santiago (Chile)</td><td>2.900 km</td></tr>
+            <tr><td>São Paulo (Brasil)</td><td>Assunção (Paraguai)</td><td>1.950 km</td></tr>
+            <tr><td>Porto Alegre (Brasil)</td><td>Montevidéu (Uruguai)</td><td>1.100 km</td></tr>
+            <tr><td>Buenos Aires (Argentina)</td><td>Santiago (Chile)</td><td>1.400 km</td></tr>
+            <tr><td>Lima (Peru)</td><td>Quito (Equador)</td><td>2.000 km</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Distâncias estimadas por rodovia, apenas para referência. O valor final depende da carga, da fronteira e da época do ano.</p>
+    </div>
+  </section>
+
+  <section class="secao cinza" id="como-funciona">
+    <div class="container">
+      <h2>Como funciona</h2>
+      <ol class="passos">
+        <li><h3>Informe a carga</h3><p>Diga origem, destino, tipo e peso. Leva menos de dois minutos.</p></li>
+        <li><h3>Compare propostas</h3><p>Transportadoras verificadas enviam preço e prazo. Você escolhe a melhor.</p></li>
+        <li><h3>Acompanhe a viagem</h3><p>Veja onde o caminhão está e receba aviso em cada fronteira.</p></li>
+        <li><h3>Receba e confirme</h3><p>Confirme a entrega no sistema e o pagamento é liberado ao motorista.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao" id="frota">
+    <div class="container">
+      <h2>O caminhão certo para cada carga</h2>
+      <div class="frota">
+        <article class="veiculo"><h3>Carreta baú</h3><p>Carga seca e protegida da chuva, até 27 toneladas.</p></article>
+        <article class="veiculo"><h3>Carreta frigorífica</h3><p>Alimentos e medicamentos com temperatura controlada.</p></article>
+        <article class="veiculo"><h3>Graneleiro</h3><p>Grãos, fertilizantes e outros produtos a granel.</p></article>
+        <article class="veiculo"><h3>Prancha</h3><p>Máquinas, veículos e cargas de grande porte.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao cinza" id="cadastro">
+    <div class="container">
+      <h2>Acesse sua conta ou cadastre sua empresa</h2>
+      <p class="intro">Usuários e administradores entram pelo botão de acesso. Empresas fazem o cadastro completo.</p>
+
+      <div class="abas" role="tablist" aria-label="Tipo de acesso">
+        <button class="aba" role="tab" type="button" data-alvo="usuario" aria-selected="true">Usuário</button>
+        <button class="aba" role="tab" type="button" data-alvo="empresa" aria-selected="false">Empresa</button>
+        <button class="aba" role="tab" type="button" data-alvo="adm" aria-selected="false">Administrador</button>
+      </div>
+
+      <div class="painel-cadastro painel-acesso" id="painel-usuario" role="tabpanel">
+        <h3>Acesso de usuário</h3>
+        <p class="sub">Para quem envia cargas ou é motorista. Já tem conta? Entre para pedir fretes e acompanhar suas viagens.</p>
+        <button class="btn btn-laranja" type="button" data-login="usuario">Acessar como usuário</button>
+      </div>
+
+      <form class="painel-cadastro form-cadastro" id="painel-empresa" role="tabpanel" hidden>
+        <h3>Cadastro de empresa</h3>
+        <p class="sub">Para embarcadoras e transportadoras que querem operar na plataforma.</p>
+        <div class="grade">
+          <div><label for="e-razao">Razão social</label><input id="e-razao" type="text" required></div>
+          <div><label for="e-cnpj">CNPJ ou registro fiscal</label><input id="e-cnpj" type="text" required></div>
+          <div><label for="e-tipo">Tipo de empresa</label>
+            <select id="e-tipo"><option>Embarcadora (tem carga)</option><option>Transportadora (tem caminhões)</option><option>Embarcadora e transportadora</option></select></div>
+          <div><label for="e-pais">País da sede</label>
+            <select id="e-pais"><option>Brasil</option><option>Argentina</option><option>Bolívia</option><option>Chile</option><option>Colômbia</option><option>Equador</option><option>Guiana</option><option>Paraguai</option><option>Peru</option><option>Suriname</option><option>Uruguai</option><option>Venezuela</option></select></div>
+          <div><label for="e-resp">Nome do responsável</label><input id="e-resp" type="text" required></div>
+          <div><label for="e-tel">Telefone com DDI</label><input id="e-tel" type="tel" placeholder="+55 85 3000-0000" required></div>
+          <div><label for="e-email">E-mail corporativo</label><input id="e-email" type="email" required></div>
+          <div><label for="e-frota">Caminhões na frota</label><input id="e-frota" type="number" min="0" placeholder="0 se não tiver"></div>
+          <div><label for="e-senha">Senha (mínimo 8 caracteres)</label><input id="e-senha" type="password" minlength="8" autocomplete="new-password" required></div>
+          <div><label for="e-senha2">Repita a senha</label><input id="e-senha2" type="password" minlength="8" autocomplete="new-password" required></div>
+        </div>
+        <button class="btn btn-laranja" type="submit">Cadastrar empresa</button>
+        <p class="aviso-form" role="status"></p>
+      </form>
+
+      <div class="painel-cadastro painel-acesso" id="painel-adm" role="tabpanel" hidden>
+        <h3>Acesso de administrador</h3>
+        <p class="restrito">Acesso restrito à equipe do cargaAmérica.</p>
+        <button class="btn btn-laranja" type="button" data-login="adm">Acessar como administrador</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chamada" id="transportador">
+    <div class="container">
+      <div>
+        <h2>É motorista ou transportadora? Encontre cargas em todo o continente.</h2>
+        <p>Cadastre seus caminhões, receba pedidos de frete e volte para casa com a carroceria cheia.</p>
+      </div>
+      <a class="btn btn-laranja" href="#cadastro" data-abrir="empresa">Cadastrar minha empresa</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <span>© 2026 cargaAmérica. Todos os direitos reservados.</span>
+    <nav aria-label="Rodapé"><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">Contato</a></nav>
+  </div>
+</footer>
+
+<dialog id="login" aria-labelledby="login-titulo">
+  <form id="form-login">
+    <h3 id="login-titulo">Acessar</h3>
+    <label for="l-email">E-mail</label>
+    <input id="l-email" type="email" autocomplete="email" required>
+    <label for="l-senha">Senha</label>
+    <input id="l-senha" type="password" autocomplete="current-password" required>
+    <div class="login-acoes">
+      <button class="btn btn-laranja" type="submit">Entrar</button>
+      <button class="btn btn-cancelar" type="button" id="login-fechar">Cancelar</button>
+    </div>
+    <p class="aviso-form" id="login-aviso" role="status"></p>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
