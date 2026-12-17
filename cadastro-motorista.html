@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de caminhoneiro – cargaAmérica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cadastro-motorista.css">
+</head>
+<body class="pagina-motorista">
+
+<!--Cabeçalho da página-->
+<header class="topo">
+  <div class="container">
+    <a class="logo" href="index.html" aria-label="cargaAmérica – início">
+      <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+        <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20"/>
+        <path d="M23 8h7l6 6v4H23z" fill="#fff"/>
+        <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+        <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+      </svg>
+      <span>carga<b>América</b></span>
+    </a>
+    <a class="btn btn-contorno voltar" href="index.html">Voltar ao site</a>
+  </div>
+</header>
+
+<!--Corpo principal do site-->
+<main>
+  <section class="secao cinza">
+    <div class="container estreito">
+      <h1>Cadastro de caminhoneiro</h1>
+      <p class="intro">Preencha seus dados para receber pedidos de frete. Todos os campos são obrigatórios.</p>
+
+      <form class="painel-cadastro" id="form-motorista">
+        <!--Onde o usuário escolher a foto para cadastrar-->
+        <div class="foto-campo">
+          <div class="foto-previa">
+            <span id="foto-vazia">Sem foto</span>
+            <img id="foto-img" alt="Prévia da sua foto" hidden>
+          </div>
+          <div>
+            <label for="m-foto">Foto do rosto (JPG ou PNG, até 5 MB)</label>
+            <input id="m-foto" name="foto" type="file" accept="image/jpeg,image/png" required>
+          </div>
+        </div>
+
+        <!--Onde ele informa os dados pessoais-->
+        <fieldset>
+          <legend>Dados pessoais</legend>
+          <div class="grade">
+            <div><label for="m-nome">Nome</label><input id="m-nome" name="nome" type="text" autocomplete="given-name" required></div>
+            <div><label for="m-sobrenome">Sobrenome</label><input id="m-sobrenome" name="sobrenome" type="text" autocomplete="family-name" required></div>
+            <div><label for="m-cpf">CPF</label><input id="m-cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required></div>
+          </div>
+        </fieldset>
+
+        <!--Informações de habilitação-->
+        <fieldset>
+          <legend>Habilitação</legend>
+          <div class="grade">
+            <div><label for="m-cnh">Número da CNH</label><input id="m-cnh" name="cnh" type="text" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Digite os 11 números da CNH" placeholder="11 números" required></div>
+            <div><label for="m-validade">Validade da CNH</label><input id="m-validade" name="validade_cnh" type="date" required></div>
+          </div>
+        </fieldset>
+
+        <!--Informações de acesso a conta email e senha-->
+        <fieldset>
+          <legend>Acesso à conta</legend>
+          <div class="grade">
+            <div class="largo"><label for="m-email">E-mail</label><input id="m-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required></div>
+            <div><label for="m-senha">Senha (mínimo 8 caracteres)</label><input id="m-senha" name="senha" type="password" minlength="8" autocomplete="new-password" required></div>
+            <div><label for="m-senha2">Repita a senha</label><input id="m-senha2" type="password" minlength="8" autocomplete="new-password" required></div>
+          </div>
+        </fieldset>
+
+        <!--Botão para cadastrar caminhoneiro-->
+        <button class="btn btn-laranja" type="submit">Cadastrar caminhoneiro</button>
+        <p class="aviso-form" id="m-aviso" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!--Rodapé-->
+<footer class="rodape">
+  <div class="container">
+    <span>© 2026 cargaAmérica. Todos os direitos reservados.</span>
+    <nav aria-label="Rodapé"><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">Contato</a></nav>
+  </div>
+</footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const form = $('form-motorista');
+  const cpf = $('m-cpf'), foto = $('m-foto'), senha = $('m-senha'), senha2 = $('m-senha2');
+
+  // Não aceita CNH vencida
+  const hoje = new Date();
+  $('m-validade').min = new Date(hoje - hoje.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  function cpfValido(valor) {
+    const n = valor.replace(/\D/g, '');
+    if (n.length !== 11 || /^(\d)\1{10}$/.test(n)) return false;
+    return [9, 10].every((t) => {
+      let soma = 0;
+      for (let i = 0; i < t; i++) soma += Number(n[i]) * (t + 1 - i);
+      return (soma * 10) % 11 % 10 === Number(n[t]);
+    });
+  }
+
+  cpf.addEventListener('input', () => {
+    cpf.value = cpf.value.replace(/\D/g, '').slice(0, 11)
+      .replace(/(\d{3})(\d)/, '$1.$2')
+      .replace(/(\d{3})(\d)/, '$1.$2')
+      .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    cpf.setCustomValidity(cpfValido(cpf.value) ? '' : 'CPF inválido. Confira os números.');
+  });
+
+  $('m-cnh').addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/\D/g, '');
+  });
+
+  function conferirSenhas() {
+    senha2.setCustomValidity(senha.value === senha2.value ? '' : 'As senhas não são iguais.');
+  }
+  senha.addEventListener('input', conferirSenhas);
+  senha2.addEventListener('input', conferirSenhas);
+
+  function mostrarFoto(url) {
+    const img = $('foto-img');
+    if (img.src) URL.revokeObjectURL(img.src);
+    if (url) img.src = url; else img.removeAttribute('src');
+    img.hidden = !url;
+    $('foto-vazia').hidden = !!url;
+  }
+
+  foto.addEventListener('change', () => {
+    const arquivo = foto.files[0];
+    const ok = arquivo && ['image/jpeg', 'image/png'].includes(arquivo.type) && arquivo.size <= 5 * 1024 * 1024;
+    foto.setCustomValidity(!arquivo || ok ? '' : 'Escolha uma foto JPG ou PNG de até 5 MB.');
+    mostrarFoto(ok ? URL.createObjectURL(arquivo) : null);
+    foto.reportValidity();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Demonstração: troque por um envio (fetch com FormData) ao seu servidor
+    $('m-aviso').textContent = 'Dados conferidos. O envio ao servidor ainda não foi configurado.';
+  });
+</script>
+</body>
+</html>

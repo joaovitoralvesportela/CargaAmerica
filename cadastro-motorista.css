@@ -1,0 +1,80 @@
+/* Complementa o styles.css na tela de cadastro do caminhoneiro */
+.pagina-motorista {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.pagina-motorista main {
+  flex: 1;
+  background: var(--fundo);
+}
+
+.estreito {
+  max-width: 820px;
+}
+
+.pagina-motorista h1 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  color: var(--marinho-700);
+}
+
+.pagina-motorista .voltar {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+}
+
+fieldset {
+  border: 0;
+  border-top: 1px solid var(--borda);
+  margin: 0 0 0.6rem;
+  padding: 1rem 0 0;
+  min-width: 0;
+}
+
+legend {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--marinho-700);
+  padding: 0 0.6rem 0 0;
+}
+
+fieldset .grade {
+  margin-top: 0.6rem;
+}
+
+.grade .largo {
+  grid-column: 1 / -1;
+}
+
+.foto-campo {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.foto-campo > div:last-child {
+  flex: 1 1 240px;
+}
+
+.foto-previa {
+  width: 108px;
+  height: 135px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px dashed var(--marinho-500);
+  border-radius: var(--raio);
+  background: var(--fundo);
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.foto-previa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
