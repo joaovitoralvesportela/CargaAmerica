@@ -132,29 +132,31 @@
 
   <section class="secao cinza" id="cadastro">
     <div class="container">
-      <h2>Acesse sua conta ou cadastre sua empresa</h2>
-      <p class="intro">Usuários e administradores entram pelo botão de acesso. Empresas fazem o cadastro completo.</p>
+      <h2>Acesse sua conta ou cadastre-se</h2>
+      <p class="intro">Motoristas e empresas entram ou se cadastram nos painéis abaixo. Administradores entram pelo botão de acesso.</p>
 
       <div class="abas" role="tablist" aria-label="Tipo de acesso">
-        <button class="aba" role="tab" type="button" data-alvo="usuario" aria-selected="true">Usuário</button>
+        <button class="aba" role="tab" type="button" data-alvo="motorista" aria-selected="true">Motorista</button>
         <button class="aba" role="tab" type="button" data-alvo="empresa" aria-selected="false">Empresa</button>
         <button class="aba" role="tab" type="button" data-alvo="adm" aria-selected="false">Administrador</button>
       </div>
 
-      <div class="painel-cadastro painel-acesso" id="painel-usuario" role="tabpanel">
-        <h3>Acesso de usuário</h3>
-        <p class="sub">Quem envia cargas entra como usuário. Motoristas entram ou se cadastram pelos botões ao lado.</p>
+      <div class="painel-cadastro painel-acesso" id="painel-motorista" role="tabpanel">
+        <h3>Acesso de motorista</h3>
+        <p class="sub">Entre para ver cargas e acompanhar suas viagens, ou faça o seu cadastro.</p>
         <div class="acoes-acesso">
-          <button class="btn btn-laranja" type="button" data-login="usuario">Acessar como usuário</button>
-          <a class="btn btn-secundario" href="login.html">Entrar como motorista</a>
+          <a class="btn btn-laranja" href="login.html">Entrar como motorista</a>
           <a class="btn btn-secundario" href="cadastro-motorista.html">Cadastrar motorista</a>
         </div>
       </div>
 
       <div class="painel-cadastro painel-acesso" id="painel-empresa" role="tabpanel" hidden>
-        <h3>Cadastro de empresa</h3>
-        <p class="sub">Para embarcadoras e transportadoras. O cadastro é feito em quatro etapas, em uma tela própria.</p>
-        <a class="btn btn-laranja" href="cadastro-empresa.html">Cadastrar minha empresa</a>
+        <h3>Acesso de empresa</h3>
+        <p class="sub">Para embarcadoras e transportadoras. Entre com o CNPJ e a senha, ou faça o cadastro em quatro etapas.</p>
+        <div class="acoes-acesso">
+          <a class="btn btn-laranja" href="login-empresa.html">Entrar como empresa</a>
+          <a class="btn btn-secundario" href="cadastro-empresa.html">Cadastrar minha empresa</a>
+        </div>
       </div>
 
       <div class="painel-cadastro painel-acesso" id="painel-adm" role="tabpanel" hidden>
