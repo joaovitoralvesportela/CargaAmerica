@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tela menu - caminhoneiro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!--Cabeçalho do sistema menu do caminhoneiro-->
+    <header class="topo">
+        <div class="container">
+            <a class="logo" href="index.html" aria-label="cargaAmérica - inicio">
+                <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+                    <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20" />
+                    <path d="M23 8h7l6 6v4H23z" fill="#fff" />
+                    <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+                    <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+                </svg>
+                <span>Carga<b>America</b></span>
+            </a>
+            <!--Navegação da página-->
+            <nav class="menu" aria-label="Principal">
+                <!--Botão para voltar ao menu principal-->
+                <a class="btn btn-contorno voltar" href="index.html">Voltar ao menu</a>
+            </nav>
+        </div>
+    </header>
+
+    <!--Corpo do site-->
+    <main class="menu caminhoneiro">
+
+        <!--Primeira seção onde vão ficar as informações de:-->
+        <!--"tipo veiculo" "Filtrar preços" "Histórico fretes" "Notificações" "Avatar(redondo)"-->
+        <section class="primeiro-bloco">
+            <!--Aqui vão ficar as divs do primeiro bloco/seção-->
+            <div class="container">
+                <div>
+                    <!--Aqui vai ficar uma combobox para "Filtrar veículos"-->
+                    <label for="pais">País</label>
+                    <select id="pais" name="pais" required>
+                        <option value="" selected disabled>Selecione um país</option>
+                        <option value="AR">Argentina</option>
+                        <option value="BO">Bolívia</option>
+                        <option value="BR">Brasil</option>
+                        <option value="CL">Chile</option>
+                        <option value="CO">Colômbia</option>
+                        <option value="EC">Equador</option>
+                        <option value="GY">Guiana</option>
+                        <option value="PY">Paraguai</option>
+                        <option value="PE">Peru</option>
+                        <option value="SR">Suriname</option>
+                        <option value="UY">Uruguai</option>
+                        <option value="VE">Venezuela</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
