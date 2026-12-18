@@ -1,161 +1,171 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Entrar como empresa – cargaAmérica</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="login-empresa.css">
 </head>
+
 <body class="pagina-login-empresa">
 
-<!--Cabeçalho-->
-<header class="topo">
-  <div class="container">
-    <a class="logo" href="index.html" aria-label="cargaAmérica – início">
-      <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
-        <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20"/>
-        <path d="M23 8h7l6 6v4H23z" fill="#fff"/>
-        <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
-        <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
-      </svg>
-      <span>carga<b>América</b></span>
-    </a>
-    <a class="btn btn-contorno" href="index.html">Voltar ao menu</a>
-  </div>
-</header>
-
-<!--Corpo-->
-<main>
-  <form class="login-card" id="form-empresa-login" novalidate>
-    <!--Faixa animada com o caminhão na estrada-->
-    <div class="login-faixa" aria-hidden="true">
-      <svg class="mini-camiao" width="44" height="30" viewBox="0 0 38 26">
-        <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20"/>
-        <path d="M23 8h7l6 6v4H23z" fill="#fff"/>
-        <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
-        <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
-      </svg>
+  <!--Cabeçalho-->
+  <header class="topo">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="cargaAmérica – início">
+        <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+          <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20" />
+          <path d="M23 8h7l6 6v4H23z" fill="#fff" />
+          <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+          <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+        </svg>
+        <span>carga<b>América</b></span>
+      </a>
+      <a class="btn btn-contorno" href="index.html">Voltar ao menu</a>
     </div>
+  </header>
 
-    <div class="login-corpo">
-      <h1 style="--i:0">Entrar como empresa</h1>
-      <p class="sub" style="--i:1">Acesse o painel para publicar cargas, receber propostas e acompanhar as entregas.</p>
-
-      <div style="--i:2">
-        <label for="cnpj">CNPJ</label>
-        <input id="cnpj" name="cnpj" type="text" maxlength="18" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="00.000.000/0000-00" required>
-        <p class="erro-campo" id="cnpj-erro" hidden>CNPJ inválido. Confira os números.</p>
+  <!--Corpo-->
+  <main>
+    <form class="login-card" id="form-empresa-login" novalidate>
+      <!--Faixa animada com o caminhão na estrada-->
+      <div class="login-faixa" aria-hidden="true">
+        <svg class="mini-camiao" width="44" height="30" viewBox="0 0 38 26">
+          <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20" />
+          <path d="M23 8h7l6 6v4H23z" fill="#fff" />
+          <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+          <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+        </svg>
       </div>
 
-      <div style="--i:3">
-        <label for="senha">Senha</label>
-        <div class="campo-senha">
-          <input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Informe a sua senha" required>
-          <button class="ver-senha" type="button" id="ver-senha" aria-controls="senha" aria-pressed="false">Mostrar</button>
+      <div class="login-corpo">
+        <h1 style="--i:0">Entrar como empresa</h1>
+        <p class="sub" style="--i:1">Acesse o painel para publicar cargas, receber propostas e acompanhar as entregas.
+        </p>
+
+        <div style="--i:2">
+          <label for="cnpj">CNPJ</label>
+          <input id="cnpj" name="cnpj" type="text" maxlength="18" autocomplete="username" autocapitalize="characters"
+            spellcheck="false" placeholder="00.000.000/0000-00" required>
+          <p class="erro-campo" id="cnpj-erro" hidden>CNPJ inválido. Confira os números.</p>
         </div>
-        <p class="erro-campo" id="senha-erro" hidden>Informe a senha.</p>
+
+        <div style="--i:3">
+          <label for="senha">Senha</label>
+          <div class="campo-senha">
+            <input id="senha" name="senha" type="password" autocomplete="current-password"
+              placeholder="Informe a sua senha" required>
+            <button class="ver-senha" type="button" id="ver-senha" aria-controls="senha"
+              aria-pressed="false">Mostrar</button>
+          </div>
+          <p class="erro-campo" id="senha-erro" hidden>Informe a senha.</p>
+        </div>
+
+        <button class="btn btn-laranja" type="submit" id="entrar" style="--i:4">Entrar</button>
+        <p class="aviso-form" id="aviso" role="status"></p>
+
+        <!--Navegação entre telas-->
+        <p class="sem-cadastro" style="--i:5">Não possui cadastro? <a href="cadastro-empresa.html">Cadastrar
+            empresa.</a></p>
       </div>
+    </form>
+  </main>
 
-      <button class="btn btn-laranja" type="submit" id="entrar" style="--i:4">Entrar</button>
-      <p class="aviso-form" id="aviso" role="status"></p>
-
-      <!--Navegação entre telas-->
-      <p class="sem-cadastro" style="--i:5">Não possui cadastro? <a href="cadastro-empresa.html">Cadastrar empresa.</a></p>
+  <!--Rodapé-->
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 cargaAmérica. Todos os direitos reservados.</span>
+      <nav aria-label="Rodapé"><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">Contato</a></nav>
     </div>
-  </form>
-</main>
+  </footer>
 
-<!--Rodapé-->
-<footer class="rodape">
-  <div class="container">
-    <span>© 2026 cargaAmérica. Todos os direitos reservados.</span>
-    <nav aria-label="Rodapé"><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">Contato</a></nav>
-  </div>
-</footer>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const form = $('form-empresa-login');
+    const cnpj = $('cnpj'), senha = $('senha');
 
-<script>
-  const $ = (id) => document.getElementById(id);
-  const form = $('form-empresa-login');
-  const cnpj = $('cnpj'), senha = $('senha');
-
-  // Aceita CNPJ numérico e o novo CNPJ alfanumérico (letras e números)
-  function mascara(s) {
-    let saida = '';
-    for (let i = 0; i < s.length; i++) {
-      if (i === 2 || i === 5) saida += '.';
-      if (i === 8) saida += '/';
-      if (i === 12) saida += '-';
-      saida += s[i];
-    }
-    return saida;
-  }
-
-  function cnpjValido(valor) {
-    const n = valor.replace(/[^0-9A-Z]/g, '');
-    if (n.length !== 14 || /^(.)\1{13}$/.test(n) || !/^\d\d$/.test(n.slice(12))) return false;
-    const val = (c) => c.charCodeAt(0) - 48; // 0-9 valem 0-9; A-Z valem 17-42
-    const digito = (t) => {
-      let soma = 0, peso = t - 7;
-      for (let i = 0; i < t; i++) {
-        soma += val(n[i]) * peso--;
-        if (peso < 2) peso = 9;
+    // Aceita CNPJ numérico e o novo CNPJ alfanumérico (letras e números)
+    function mascara(s) {
+      let saida = '';
+      for (let i = 0; i < s.length; i++) {
+        if (i === 2 || i === 5) saida += '.';
+        if (i === 8) saida += '/';
+        if (i === 12) saida += '-';
+        saida += s[i];
       }
-      const r = soma % 11;
-      return r < 2 ? 0 : 11 - r;
-    };
-    return digito(12) === Number(n[12]) && digito(13) === Number(n[13]);
-  }
-
-  cnpj.addEventListener('input', () => {
-    const limpo = cnpj.value.toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 14);
-    cnpj.value = mascara(limpo);
-    marcar(cnpj, 'cnpj-erro', true);
-  });
-  senha.addEventListener('input', () => marcar(senha, 'senha-erro', true));
-
-  function marcar(campo, idErro, ok) {
-    campo.setAttribute('aria-invalid', String(!ok));
-    $(idErro).hidden = ok;
-  }
-
-  $('ver-senha').addEventListener('click', (e) => {
-    const mostrar = senha.type === 'password';
-    senha.type = mostrar ? 'text' : 'password';
-    e.currentTarget.textContent = mostrar ? 'Ocultar' : 'Mostrar';
-    e.currentTarget.setAttribute('aria-pressed', String(mostrar));
-  });
-
-  function tremer() {
-    form.classList.remove('tremer');
-    void form.offsetWidth; // reinicia a animação
-    form.classList.add('tremer');
-  }
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const okCnpj = cnpjValido(cnpj.value), okSenha = senha.value.length > 0;
-    marcar(cnpj, 'cnpj-erro', okCnpj);
-    marcar(senha, 'senha-erro', okSenha);
-    $('aviso').textContent = '';
-    if (!okCnpj || !okSenha) {
-      tremer();
-      (okCnpj ? senha : cnpj).focus();
-      return;
+      return saida;
     }
-    // Demonstração: envie CNPJ e senha ao servidor (por HTTPS), que faz a autenticação
-    const botao = $('entrar');
-    botao.setAttribute('aria-busy', 'true');
-    botao.disabled = true;
-    setTimeout(() => {
-      botao.removeAttribute('aria-busy');
-      botao.disabled = false;
-      $('aviso').textContent = 'O login ainda não está ligado a um servidor.';
-    }, 900);
-  });
-</script>
+
+    function cnpjValido(valor) {
+      const n = valor.replace(/[^0-9A-Z]/g, '');
+      if (n.length !== 14 || /^(.)\1{13}$/.test(n) || !/^\d\d$/.test(n.slice(12))) return false;
+      const val = (c) => c.charCodeAt(0) - 48; // 0-9 valem 0-9; A-Z valem 17-42
+      const digito = (t) => {
+        let soma = 0, peso = t - 7;
+        for (let i = 0; i < t; i++) {
+          soma += val(n[i]) * peso--;
+          if (peso < 2) peso = 9;
+        }
+        const r = soma % 11;
+        return r < 2 ? 0 : 11 - r;
+      };
+      return digito(12) === Number(n[12]) && digito(13) === Number(n[13]);
+    }
+
+    cnpj.addEventListener('input', () => {
+      const limpo = cnpj.value.toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 14);
+      cnpj.value = mascara(limpo);
+      marcar(cnpj, 'cnpj-erro', true);
+    });
+    senha.addEventListener('input', () => marcar(senha, 'senha-erro', true));
+
+    function marcar(campo, idErro, ok) {
+      campo.setAttribute('aria-invalid', String(!ok));
+      $(idErro).hidden = ok;
+    }
+
+    $('ver-senha').addEventListener('click', (e) => {
+      const mostrar = senha.type === 'password';
+      senha.type = mostrar ? 'text' : 'password';
+      e.currentTarget.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+      e.currentTarget.setAttribute('aria-pressed', String(mostrar));
+    });
+
+    function tremer() {
+      form.classList.remove('tremer');
+      void form.offsetWidth; // reinicia a animação
+      form.classList.add('tremer');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const okCnpj = cnpjValido(cnpj.value), okSenha = senha.value.length > 0;
+      marcar(cnpj, 'cnpj-erro', okCnpj);
+      marcar(senha, 'senha-erro', okSenha);
+      $('aviso').textContent = '';
+      if (!okCnpj || !okSenha) {
+        tremer();
+        (okCnpj ? senha : cnpj).focus();
+        return;
+      }
+      // Demonstração: envie CNPJ e senha ao servidor (por HTTPS), que faz a autenticação
+      const botao = $('entrar');
+      botao.setAttribute('aria-busy', 'true');
+      botao.disabled = true;
+      setTimeout(() => {
+        botao.removeAttribute('aria-busy');
+        botao.disabled = false;
+        $('aviso').textContent = 'O login ainda não está ligado a um servidor.';
+      }, 900);
+    });
+  </script>
 </body>
+
 </html>
