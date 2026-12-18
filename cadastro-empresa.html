@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de empresa – cargaAmérica</title>
+  <meta name="description" content="Cadastre sua empresa embarcadora ou transportadora no cargaAmérica e opere em toda a América do Sul.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cadastro-empresa.css">
+</head>
+<body class="pagina-cadastro">
+
+<header class="topo">
+  <div class="container">
+    <a class="logo" href="index.html" aria-label="cargaAmérica – início">
+      <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+        <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20"/>
+        <path d="M23 8h7l6 6v4H23z" fill="#fff"/>
+        <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+        <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+      </svg>
+      <span>carga<b>América</b></span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a class="btn btn-laranja" href="index.html">Voltar ao início</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container cad-layout">
+  <aside class="cad-lateral">
+    <h1>Cadastre sua empresa</h1>
+    <p>Embarcadoras e transportadoras de toda a América do Sul em um só lugar.</p>
+    <ul>
+      <li>Receba pedidos de frete dos 12 países do continente</li>
+      <li>Cadastre sua frota e escolha as rotas que você atende</li>
+      <li>Acompanhe cargas e entregas em um só painel</li>
+    </ul>
+  </aside>
+
+  <section class="cad-conteudo" aria-labelledby="cad-titulo">
+    <h2 id="cad-titulo" class="so-leitor">Formulário de cadastro da empresa</h2>
+    <ol class="etapas" aria-label="Etapas do cadastro">
+      <li class="ativa" data-etapa="1"><span>1</span> Empresa</li>
+      <li data-etapa="2"><span>2</span> Contato</li>
+      <li data-etapa="3"><span>3</span> Operação</li>
+      <li data-etapa="4"><span>4</span> Acesso</li>
+    </ol>
+
+    <form class="painel-cadastro cad-form" id="form-empresa" novalidate>
+
+      <!-- Etapa 1 -->
+      <fieldset class="etapa-form" data-etapa="1">
+        <legend>Dados da empresa</legend>
+        <div class="grade">
+          <div><label for="razao">Razão social</label><input id="razao" type="text" autocomplete="organization" required></div>
+          <div><label for="fantasia">Nome fantasia</label><input id="fantasia" type="text"></div>
+          <div><label for="pais">País da sede</label><select id="pais"><option>Argentina</option><option>Bolívia</option><option>Brasil</option><option>Chile</option><option>Colômbia</option><option>Equador</option><option>Guiana</option><option>Paraguai</option><option>Peru</option><option>Suriname</option><option>Uruguai</option><option>Venezuela</option></select></div>
+          <div><label for="doc" id="doc-rotulo">CNPJ</label><input id="doc" type="text" inputmode="numeric" required></div>
+          <div><label for="ie">Inscrição estadual ou registro comercial (opcional)</label><input id="ie" type="text"></div>
+          <div><label for="tipo">Tipo de empresa</label>
+            <select id="tipo"><option>Embarcadora (tem carga)</option><option>Transportadora (tem caminhões)</option><option>Embarcadora e transportadora</option></select></div>
+          <div><label for="ramo">Ramo de atividade</label>
+            <select id="ramo"><option>Indústria</option><option>Comércio</option><option>Agronegócio</option><option>Alimentos e bebidas</option><option>Construção civil</option><option>Varejo e e-commerce</option><option>Mineração e energia</option><option>Logística e transporte</option><option>Outro</option></select></div>
+          <div><label for="porte">Porte da empresa</label>
+            <select id="porte"><option>Microempresa</option><option>Pequena</option><option>Média</option><option>Grande</option></select></div>
+          <div><label for="fundacao">Ano de fundação</label><input id="fundacao" type="number" min="1900" max="2026" placeholder="Ex.: 2010"></div>
+          <div><label for="funcionarios">Número de funcionários</label>
+            <select id="funcionarios"><option>1 a 9</option><option>10 a 49</option><option>50 a 249</option><option>250 a 999</option><option>1.000 ou mais</option></select></div>
+          <div class="campo-largo"><label for="site">Site (opcional)</label><input id="site" type="url" placeholder="https://"></div>
+        </div>
+      </fieldset>
+
+      <!-- Etapa 2 -->
+      <fieldset class="etapa-form" data-etapa="2" hidden>
+        <legend>Contato e endereço</legend>
+        <div class="grade">
+          <div><label for="resp">Nome do responsável</label><input id="resp" type="text" autocomplete="name" required></div>
+          <div><label for="cargo">Cargo</label><input id="cargo" type="text" autocomplete="organization-title"></div>
+          <div><label for="docresp">CPF ou documento do responsável</label><input id="docresp" type="text" required></div>
+          <div><label for="email">E-mail corporativo</label><input id="email" type="email" autocomplete="email" required></div>
+          <div><label for="tel">Telefone com DDI</label><input id="tel" type="tel" autocomplete="tel" placeholder="+55 85 3000-0000" required></div>
+          <div><label for="whats">WhatsApp (opcional)</label><input id="whats" type="tel" placeholder="+55 85 90000-0000"></div>
+          <div><label for="emailfin">E-mail do financeiro (opcional)</label><input id="emailfin" type="email"></div>
+          <div><label for="cep">Código postal</label><input id="cep" type="text" autocomplete="postal-code"></div>
+          <div class="campo-largo"><label for="end">Endereço (rua e número)</label><input id="end" type="text" autocomplete="street-address" required></div>
+          <div><label for="compl">Complemento</label><input id="compl" type="text"></div>
+          <div><label for="bairro">Bairro</label><input id="bairro" type="text"></div>
+          <div><label for="cidade">Cidade</label><input id="cidade" type="text" autocomplete="address-level2" required></div>
+          <div><label for="estado">Estado ou província</label><input id="estado" type="text" autocomplete="address-level1" required></div>
+        </div>
+      </fieldset>
+
+      <!-- Etapa 3 -->
+      <fieldset class="etapa-form" data-etapa="3" hidden>
+        <legend>Operação da empresa</legend>
+        <p class="rotulo-grupo" id="rotulo-rotas">Países em que a empresa opera</p>
+        <div class="opcoes" role="group" aria-labelledby="rotulo-rotas">
+          <label><input type="checkbox" name="rota" value="Argentina"> Argentina</label>
+          <label><input type="checkbox" name="rota" value="Bolívia"> Bolívia</label>
+          <label><input type="checkbox" name="rota" value="Brasil"> Brasil</label>
+          <label><input type="checkbox" name="rota" value="Chile"> Chile</label>
+          <label><input type="checkbox" name="rota" value="Colômbia"> Colômbia</label>
+          <label><input type="checkbox" name="rota" value="Equador"> Equador</label>
+          <label><input type="checkbox" name="rota" value="Guiana"> Guiana</label>
+          <label><input type="checkbox" name="rota" value="Paraguai"> Paraguai</label>
+          <label><input type="checkbox" name="rota" value="Peru"> Peru</label>
+          <label><input type="checkbox" name="rota" value="Suriname"> Suriname</label>
+          <label><input type="checkbox" name="rota" value="Uruguai"> Uruguai</label>
+          <label><input type="checkbox" name="rota" value="Venezuela"> Venezuela</label>
+        </div>
+        <p class="rotulo-grupo" id="rotulo-carga">Tipos de carga que a empresa envia ou transporta</p>
+        <div class="opcoes" role="group" aria-labelledby="rotulo-carga">
+          <label><input type="checkbox" name="carga" value="seca"> Carga seca</label>
+          <label><input type="checkbox" name="carga" value="refrigerada"> Refrigerada</label>
+          <label><input type="checkbox" name="carga" value="granel"> Granel</label>
+          <label><input type="checkbox" name="carga" value="perigosa"> Carga perigosa</label>
+          <label><input type="checkbox" name="carga" value="excedente"> Carga excedente</label>
+        </div>
+        <p class="rotulo-grupo" id="rotulo-frota">Tipos de caminhão da frota (se tiver)</p>
+        <div class="opcoes" role="group" aria-labelledby="rotulo-frota">
+          <label><input type="checkbox" name="frota" value="bau"> Carreta baú</label>
+          <label><input type="checkbox" name="frota" value="frigorifica"> Frigorífica</label>
+          <label><input type="checkbox" name="frota" value="graneleiro"> Graneleiro</label>
+          <label><input type="checkbox" name="frota" value="prancha"> Prancha</label>
+        </div>
+        <div class="grade">
+          <div><label for="qtd">Caminhões na frota</label><input id="qtd" type="number" min="0" placeholder="0 se não tiver"></div>
+          <div><label for="volume">Fretes por mês (estimativa)</label>
+            <select id="volume"><option>Até 10</option><option>11 a 50</option><option>51 a 200</option><option>Mais de 200</option></select></div>
+          <div><label for="registro">Registro de transportador (opcional)</label><input id="registro" type="text" placeholder="Ex.: RNTRC, no Brasil"></div>
+          <div><label for="seguro">Seguro de carga</label>
+            <select id="seguro"><option>Possui seguro de carga</option><option>Em contratação</option><option>Não possui</option></select></div>
+          <div><label for="seguradora">Seguradora (opcional)</label><input id="seguradora" type="text"></div>
+          <div><label for="rastreio">Rastreamento nos veículos</label>
+            <select id="rastreio"><option>Todos os veículos</option><option>Parte da frota</option><option>Não possui</option></select></div>
+        </div>
+      </fieldset>
+
+      <!-- Etapa 4 -->
+      <fieldset class="etapa-form" data-etapa="4" hidden>
+        <legend>Pagamento e acesso</legend>
+        <p class="nota-campo">Os dados bancários são opcionais e servem para a transportadora receber o pagamento dos fretes.</p>
+        <div class="grade">
+          <div><label for="pagto">Forma de pagamento preferida</label>
+            <select id="pagto"><option>Transferência bancária</option><option>PIX</option><option>Boleto</option><option>Cartão</option></select></div>
+          <div><label for="prazo">Prazo preferido</label>
+            <select id="prazo"><option>À vista</option><option>15 dias</option><option>30 dias</option></select></div>
+          <div><label for="banco">Banco (opcional)</label><input id="banco" type="text" autocomplete="off"></div>
+          <div><label for="agencia">Agência (opcional)</label><input id="agencia" type="text" inputmode="numeric" autocomplete="off"></div>
+          <div><label for="conta">Conta (opcional)</label><input id="conta" type="text" inputmode="numeric" autocomplete="off"></div>
+          <div><label for="pix">Chave PIX (opcional)</label><input id="pix" type="text" autocomplete="off"></div>
+          <div class="campo-largo"><label for="origem">Como conheceu o cargaAmérica</label>
+            <select id="origem"><option>Indicação</option><option>Busca na internet</option><option>Redes sociais</option><option>Evento ou feira</option><option>Outro</option></select></div>
+          <div><label for="senha">Senha (mínimo 8 caracteres)</label><input id="senha" type="password" minlength="8" autocomplete="new-password" required></div>
+          <div><label for="senha2">Repita a senha</label><input id="senha2" type="password" minlength="8" autocomplete="new-password" required></div>
+        </div>
+        <label class="termo"><input type="checkbox" id="termos" required> Li e aceito os termos de uso e a política de privacidade.</label>
+        <label class="termo"><input type="checkbox" id="novidades"> Quero receber novidades e avisos do cargaAmérica por e-mail.</label>
+      </fieldset>
+
+      <p class="aviso-form" id="cad-aviso" role="alert"></p>
+      <div class="cad-acoes">
+        <button class="btn btn-cancelar" type="button" id="voltar" hidden>Voltar</button>
+        <button class="btn btn-laranja" type="button" id="avancar">Continuar</button>
+      </div>
+    </form>
+
+    <div class="cad-sucesso" id="sucesso" hidden tabindex="-1">
+      <h2>Cadastro enviado!</h2>
+      <p id="sucesso-msg"></p>
+      <a class="btn btn-laranja" href="index.html">Voltar ao início</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <span>© 2026 cargaAmérica. Todos os direitos reservados.</span>
+    <nav aria-label="Rodapé"><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">Contato</a></nav>
+  </div>
+</footer>
+
+<script src="cadastro-empresa.js"></script>
+</body>
+</html>
