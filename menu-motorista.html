@@ -14,21 +14,6 @@
 </head>
 <body class="pagina-menu">
 
-<!--Cabeçalho-->
-<header class="topo">
-  <div class="container">
-    <a class="logo" href="index.html" aria-label="cargaAmérica – início">
-      <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
-        <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20"/>
-        <path d="M23 8h7l6 6v4H23z" fill="#fff"/>
-        <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
-        <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
-      </svg>
-      <span>carga<b>América</b></span>
-    </a>
-    <a class="btn btn-contorno" href="index.html">Voltar para o menu</a>
-  </div>
-</header>
 
 <!--Barra de filtros (esquerda) e atalhos do motorista (direita)-->
 <div class="barra">
@@ -43,12 +28,45 @@
     <input id="f-busca" type="search" placeholder="Pesquisar cargas..." aria-label="Pesquisar cargas" autocomplete="off">
   </div>
   <div class="barra-dir">
-    <button class="btn-barra" type="button" data-futuro="Histórico de fretes">Histórico de fretes</button>
     <button class="btn-barra" type="button" data-futuro="Notificações">Notificações</button>
-    <button class="btn-barra" type="button" data-futuro="Suporte ao administrador">Solicitar suporte</button>
-    <button class="avatar" type="button" id="avatar" aria-label="Perfil do motorista" data-futuro="Perfil do motorista">
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
-    </button>
+
+    <!--Perfil do motorista: a foto do cadastro aparece aqui e abre o menu da conta-->
+    <div class="perfil">
+      <button class="avatar" type="button" id="avatar" aria-label="Menu do motorista" aria-expanded="false" aria-controls="menu-perfil"><span id="avatar-conteudo"></span></button>
+      <span class="status-ponto" id="status-ponto" data-online="true" aria-hidden="true"></span>
+
+      <div class="menu-perfil" id="menu-perfil" aria-label="Menu do motorista" hidden>
+        <div class="mp-topo">
+          <span class="mp-avatar" id="mp-avatar" aria-hidden="true"></span>
+          <div class="mp-dados">
+            <strong id="mp-nome"></strong>
+            <span id="mp-nota"></span>
+            <span class="mp-selo" id="mp-selo" hidden>&#10003; Documentos verificados</span>
+          </div>
+        </div>
+
+        <button class="mp-online" type="button" role="switch" aria-checked="true" id="mp-online">
+          <span id="mp-online-txt">Online</span><i aria-hidden="true"></i>
+        </button>
+
+        <div class="mp-veiculo">
+          <div><small>Caminhão ativo</small><strong id="mp-veiculo"></strong></div>
+          <button type="button" data-futuro="Trocar de veículo">Trocar</button>
+        </div>
+
+        <hr>
+        <button class="item" type="button" data-futuro="Meu perfil">Meu perfil</button>
+        <button class="item" type="button" data-futuro="Meus veículos">Meus veículos</button>
+        <button class="item" type="button" data-futuro="Documentos">Documentos</button>
+        <button class="item" type="button" data-futuro="Carteira">Carteira</button>
+        <button class="item" type="button" data-futuro="Histórico de fretes">Histórico de fretes</button>
+        <button class="item" type="button" data-futuro="Ajuda e suporte">Ajuda e suporte</button>
+        <button class="item" type="button" data-futuro="Idioma">Idioma: Português</button>
+        <a class="item" href="index.html">Ir para o site</a>
+        <hr>
+        <button class="item sair" type="button" id="mp-sair">Sair</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -61,6 +79,14 @@
 <main class="painel" id="painel" data-vista="lista">
   <section class="esquerda" aria-label="Cargas disponíveis">
     <nav class="lateral" aria-label="Atalhos">
+      <a class="lateral-logo" href="index.html" title="cargaAmérica – ir para o site" aria-label="cargaAmérica – ir para o site">
+        <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+          <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20"/>
+          <path d="M23 8h7l6 6v4H23z" fill="#0b2a52"/>
+          <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+          <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+        </svg>
+      </a>
       <button class="lateral-btn" type="button" id="btn-chat" disabled title="Escolha uma carga para ativar o chat">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat
       </button>
@@ -91,6 +117,17 @@
     </div>
   </section>
 </main>
+
+<dialog class="dialogo-sair" id="dlg-sair" aria-labelledby="dlg-sair-titulo">
+  <form method="dialog">
+    <h2 id="dlg-sair-titulo">Sair da conta?</h2>
+    <p id="dlg-sair-texto">Você precisará entrar de novo para ver e aceitar cargas.</p>
+    <div class="dialogo-acoes">
+      <button class="btn btn-cancelar" value="cancelar" id="dlg-sair-cancelar">Cancelar</button>
+      <button class="btn btn-laranja" value="sair" id="dlg-sair-ok">Sair</button>
+    </div>
+  </form>
+</dialog>
 
 <div class="aviso-toast" id="toast" role="status" aria-live="polite"></div>
 

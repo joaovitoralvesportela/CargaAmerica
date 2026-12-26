@@ -5,7 +5,8 @@
 
   // Dados do motorista: preencha com o que vier do servidor depois do login.
   // "foto" é o endereço da imagem enviada no cadastro (ex.: '/uploads/motoristas/123.jpg').
-  const motorista = { nome: 'Motorista', foto: null };
+  // "foto" é o endereço da imagem enviada no cadastro; sem ela, o círculo mostra as iniciais.
+  const motorista = { nome: 'Motorista', foto: null, nota: null, verificado: false, veiculo: null };
 
   // Cargas de exemplo. No sistema real virão do servidor (cadastradas pelas empresas).
   // "imagens" aceita uma lista de endereços; vazia, mostra imagens de exemplo.
@@ -93,7 +94,12 @@
   const paises = [...new Set(cargas.flatMap((c) => [c.origem.pais, c.destino.pais]))].sort((a, b) => a.localeCompare(b, 'pt'));
   paises.forEach((p) => $('#f-pais').append(new Option(p, p)));
 
+  // Online: só quem está online vê e aceita cargas (quem já tem uma viagem continua normalmente)
+  let online = true;
+  try { online = sessionStorage.getItem('online') !== '0'; } catch (_) { /* fica online */ }
+
   function filtradas() {
+    if (!online && ativa === null) return [];
     const pais = $('#f-pais').value, busca = $('#f-busca').value.trim().toLowerCase();
     const [min, max] = $('#f-preco').value ? $('#f-preco').value.split('-').map(Number) : [0, Infinity];
     return cargas.filter((c) => {
@@ -146,9 +152,9 @@
     const lista = filtradas();
     const box = $('#cartas');
     box.replaceChildren();
-    if (!lista.length) box.innerHTML = '<p class="vazio">Nenhuma carga encontrada com esses filtros.</p>';
+    if (!lista.length) box.innerHTML = online ? '<p class="vazio">Nenhuma carga encontrada com esses filtros.</p>' : '<p class="vazio">Você está offline. Fique online pelo menu do seu perfil para ver e aceitar cargas.</p>';
     lista.forEach((c, i) => box.append(cartao(c, i)));
-    $('#contador').textContent = `${lista.length} ${lista.length === 1 ? 'carga disponível' : 'cargas disponíveis'}`;
+    $('#contador').textContent = !online && ativa === null ? 'Você está offline' : `${lista.length} ${lista.length === 1 ? 'carga disponível' : 'cargas disponíveis'}`;
     desenharPinos(lista);
     const chat = $('#btn-chat');
     chat.disabled = ativa === null;
@@ -248,13 +254,80 @@
   document.querySelectorAll('.vista-abas button').forEach((b) => b.addEventListener('click', () => trocarVista(b.dataset.vista)));
   window.addEventListener('resize', () => mapa.invalidateSize());
 
-  // ---------- Foto do motorista no círculo ----------
-  if (motorista.foto) {
-    const img = document.createElement('img');
-    img.src = motorista.foto;
-    img.alt = `Foto de ${motorista.nome}`;
-    $('#avatar').replaceChildren(img);
+  // ---------- Perfil do motorista ----------
+  const iniciais = (n) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join('') || '?';
+  function desenharFoto(el) {
+    el.replaceChildren();
+    if (motorista.foto) {
+      const img = document.createElement('img');
+      img.src = motorista.foto;
+      img.alt = '';
+      el.append(img);
+    } else {
+      el.textContent = iniciais(motorista.nome);
+    }
   }
+  function desenharPerfil() {
+    desenharFoto($('#avatar-conteudo'));
+    desenharFoto($('#mp-avatar'));
+    $('#mp-nome').textContent = motorista.nome;
+    $('#mp-nota').textContent = motorista.nota != null ? `\u2605 ${motorista.nota.toLocaleString('pt-BR', { minimumFractionDigits: 1 })}` : 'Ainda sem avaliações';
+    $('#mp-selo').hidden = !motorista.verificado;
+    $('#mp-veiculo').textContent = motorista.veiculo ? `${motorista.veiculo.placa} · ${motorista.veiculo.tipo}` : 'Nenhum veículo selecionado';
+  }
+
+  // Menu que abre na bolinha
+  const botaoPerfil = $('#avatar'), menuPerfil = $('#menu-perfil');
+  function abrirMenu(abrir) {
+    menuPerfil.hidden = !abrir;
+    botaoPerfil.setAttribute('aria-expanded', String(abrir));
+    if (abrir) $('#mp-online').focus();
+  }
+  botaoPerfil.addEventListener('click', () => abrirMenu(menuPerfil.hidden));
+  document.addEventListener('click', (e) => { if (!menuPerfil.hidden && !e.target.closest('.perfil')) abrirMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menuPerfil.hidden) { abrirMenu(false); botaoPerfil.focus(); }
+  });
+  menuPerfil.addEventListener('click', (e) => { if (e.target.closest('[data-futuro], a')) abrirMenu(false); });
+
+  // Online / offline
+  function aplicarOnline() {
+    $('#mp-online').setAttribute('aria-checked', String(online));
+    $('#mp-online-txt').textContent = online ? 'Online' : 'Offline';
+    $('#status-ponto').dataset.online = String(online);
+    botaoPerfil.setAttribute('aria-label', `Menu do motorista (${online ? 'online' : 'offline'})`);
+  }
+  $('#mp-online').addEventListener('click', () => {
+    online = !online;
+    try { sessionStorage.setItem('online', online ? '1' : '0'); } catch (_) { /* ignora */ }
+    aplicarOnline();
+    atualizar();
+    aviso(online ? 'Você está online. As cargas voltaram a aparecer.' : 'Você está offline. Fique online para ver e aceitar cargas.');
+  });
+
+  // Sair da conta, com confirmação (bloqueado durante uma viagem)
+  const dialogoSair = $('#dlg-sair');
+  $('#mp-sair').addEventListener('click', () => {
+    abrirMenu(false);
+    const bloqueado = ativa !== null;
+    $('#dlg-sair-titulo').textContent = bloqueado ? 'Viagem em andamento' : 'Sair da conta?';
+    $('#dlg-sair-texto').textContent = bloqueado ? 'Termine ou cancele a viagem antes de sair da conta.' : 'Você precisará entrar de novo para ver e aceitar cargas.';
+    $('#dlg-sair-ok').hidden = bloqueado;
+    $('#dlg-sair-cancelar').textContent = bloqueado ? 'Entendi' : 'Cancelar';
+    dialogoSair.showModal();
+  });
+  dialogoSair.addEventListener('close', () => {
+    const sair = dialogoSair.returnValue === 'sair';
+    dialogoSair.returnValue = '';
+    if (!sair) return;
+    // Sistema real: peça ao servidor para encerrar a sessão (por exemplo, fetch('/api/sair', { method: 'POST' }))
+    // antes de continuar. Aqui só limpamos os dados guardados neste navegador.
+    try { sessionStorage.clear(); } catch (_) { /* ignora */ }
+    window.location.href = 'login.html';
+  });
+
+  desenharPerfil();
+  aplicarOnline();
 
   try {
     (JSON.parse(sessionStorage.getItem('entregues') || '[]')).forEach((id) => {
