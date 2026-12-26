@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--Código referente ao login de motoristas-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar – cargaAmérica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cadastro-motorista.css">
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body class="pagina-motorista pagina-login">
+
+  <!--Cabeçalho do sistema de login-->
+  <header class="topo">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="cargaAmérica – início">
+        <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+          <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20" />
+          <path d="M23 8h7l6 6v4H23z" fill="#fff" />
+          <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+          <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+        </svg>
+        <span>carga<b>América</b></span>
+      </a>
+      <a class="btn btn-contorno voltar" href="index.html">Voltar ao menu</a>
+    </div>
+  </header>
+
+  <!--Corpo do site-->
+  <main>
+    <section class="secao cinza">
+      <div class="container estreito">
+        <form class="painel-cadastro" id="form-entrar">
+          <h1>Entrar na sua conta Motorista</h1>
+          <p class="sub">Acesse para ver pedidos de frete e acompanhar suas viagens.</p>
+
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="seuemail@email.com" required>
+
+          <label for="senha">Senha</label>
+          <input id="senha" name="senha" type="password" autocomplete="current-password" required placeholder="Informe a sua senha">
+
+          <button class="btn btn-laranja" type="submit">Entrar</button>
+          <p class="aviso-form" id="aviso" role="status"></p>
+
+          <!--parte para navegar entre as telas-->
+          <p class="sem-cadastro">Não possui cadastro? <a href="cadastro-motorista.html">Realizar Cadastro.</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!--Rodapé do site-->
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 cargaAmérica. Todos os direitos reservados.</span>
+      <nav aria-label="Rodapé"><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">Contato</a></nav>
+    </div>
+  </footer>
+
+  <!--Scripts do sistema-->
+  <script>
+    document.getElementById('form-entrar').addEventListener('submit', (e) => {
+      e.preventDefault();
+      // Demonstração: envie e-mail e senha ao servidor, que faz a autenticação
+      document.getElementById('aviso').textContent = 'O login ainda não está ligado a um servidor.';
+    });
+  </script>
+</body>
+
+</html>

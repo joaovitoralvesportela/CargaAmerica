@@ -1,0 +1,510 @@
+/* Tela de confirmar carga – usa as variáveis do styles.css */
+.pagina-confirmar {
+  --verde: #2e7d32;
+  --verde-claro: #e8f5e9;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+}
+
+.marca-pagina {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.pagina-selo {
+  padding: 0.1rem 0.7rem;
+  border: 2px solid var(--laranja-500);
+  border-radius: 99px;
+  color: var(--laranja-500);
+  font: 800 0.95rem var(--fonte-titulo);
+}
+
+.confirmar {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  align-items: start;
+  padding-block: 1.6rem 2rem;
+}
+
+.cartao {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-top: 6px solid var(--laranja-500);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.cartao h1 {
+  font-size: 1.9rem;
+  color: var(--marinho-700);
+}
+
+.empresa {
+  margin-top: 0.2rem;
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+
+.nota-pequena {
+  margin-top: 0.8rem;
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+}
+
+/* Trajeto */
+.linha-trajeto {
+  list-style: none;
+  margin: 1.4rem 0 1.2rem;
+  padding: 0;
+}
+
+.linha-trajeto li {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1.3rem;
+}
+
+.linha-trajeto li:last-child {
+  padding-bottom: 0;
+}
+
+.linha-trajeto li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 24px;
+  bottom: 2px;
+  border-left: 3px dotted var(--marinho-500);
+}
+
+.ponto {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 3px;
+  border-radius: 50%;
+  border: 5px solid var(--marinho-900);
+  background: var(--laranja-500);
+}
+
+.ponto.entrega {
+  border-radius: 4px;
+  background: var(--branco);
+}
+
+.linha-trajeto small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-suave);
+}
+
+.linha-trajeto strong {
+  display: block;
+  font: 800 1.2rem var(--fonte-titulo);
+  color: var(--marinho-700);
+}
+
+.linha-trajeto span:not(.ponto) {
+  font-size: 0.92rem;
+  color: var(--texto-suave);
+}
+
+.fatos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--borda);
+}
+
+.fatos dt,
+.valores dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+}
+
+.fatos dd {
+  margin: 0;
+  font: 800 1.25rem var(--fonte-titulo);
+  color: var(--marinho-700);
+}
+
+/* Pagamento */
+.garantido {
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  background: var(--verde-claro);
+  border-left: 5px solid var(--verde);
+  color: #1b4d1e;
+}
+
+.garantido svg {
+  flex: none;
+  color: var(--verde);
+}
+
+.garantido h2 {
+  font-size: 1.25rem;
+}
+
+.garantido p {
+  margin-top: 0.15rem;
+  font-size: 0.92rem;
+}
+
+.valores {
+  margin: 1.2rem 0 0;
+}
+
+.valores>div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.valores dt {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+}
+
+.valores dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.valores .total {
+  border-bottom: 0;
+  padding-top: 0.9rem;
+}
+
+.valores .total dt {
+  font: 800 1.1rem var(--fonte-titulo);
+  color: var(--marinho-700);
+}
+
+.valores .total dd {
+  font: 800 2.4rem/1 var(--fonte-titulo);
+  color: var(--laranja-600);
+}
+
+.regras {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.regras li {
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  background: var(--fundo);
+}
+
+.regras strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--marinho-700);
+}
+
+.regras span {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.sem-oferta {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  text-align: center;
+  background: var(--fundo);
+}
+
+.sem-oferta[hidden] {
+  display: none;
+}
+
+.sem-oferta h2 {
+  font-size: 1.8rem;
+  color: var(--marinho-700);
+}
+
+.sem-oferta p {
+  margin: 0.6rem 0 1.2rem;
+  color: var(--texto-suave);
+}
+
+/* Barra fixa com o arraste do caminhão */
+.confirmar-barra {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding: 0.9rem 1.25rem 1rem;
+  background: var(--branco);
+  border-top: 3px solid var(--laranja-500);
+  box-shadow: 0 -8px 24px rgba(11, 42, 82, 0.12);
+}
+
+.arraste-dica {
+  margin: 0.4rem 0 0;
+  min-height: 1.2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.arraste {
+  --altura: 68px;
+  --truck: 74px;
+  position: relative;
+  width: min(560px, 100%);
+  height: var(--altura);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--marinho-900);
+  border: 3px solid var(--marinho-900);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.arraste-preenche {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--x) + var(--truck) + 6px);
+  border-radius: 99px;
+  background: var(--laranja-500);
+}
+
+.arraste-estrada {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, #3a5f95 0 22px, transparent 22px 34px);
+}
+
+.arraste-texto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-left: var(--truck);
+  padding-right: 3.2rem;
+  color: var(--branco);
+  font-weight: 700;
+  font-size: 0.98rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.arraste-texto i {
+  font-style: normal;
+  display: inline-block;
+  margin-left: 0.1rem;
+  color: var(--laranja-500);
+  font-size: 1.2rem;
+}
+
+.arraste-bandeira {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--branco);
+}
+
+.arraste-truck {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: var(--truck);
+  height: calc(var(--altura) - 14px);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 99px;
+  background: var(--branco);
+  cursor: grab;
+  touch-action: none;
+  transform: translateX(var(--x));
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.arraste.arrastando .arraste-truck {
+  cursor: grabbing;
+}
+
+.arraste-truck:focus-visible {
+  outline: 3px solid var(--laranja-500);
+  outline-offset: 3px;
+}
+
+/* Aceito: a barra se enche, o caminhão chega à bandeira */
+.arraste[data-estado="ok"] .arraste-texto {
+  padding: 0;
+  color: var(--marinho-900);
+  font-weight: 800;
+}
+
+.arraste[data-estado="ok"] .arraste-texto i,
+.arraste[data-estado="ok"] .arraste-estrada {
+  display: none;
+}
+
+.arraste[data-estado="ok"] .arraste-bandeira {
+  color: var(--marinho-900);
+}
+
+@media (max-width: 860px) {
+  .confirmar {
+    grid-template-columns: 1fr;
+    padding-block: 1rem 1.4rem;
+  }
+
+  .cartao {
+    padding: 1.2rem;
+  }
+
+  .valores .total dd {
+    font-size: 2rem;
+  }
+
+  .arraste-texto {
+    font-size: 0.88rem;
+    padding-right: 2.6rem;
+  }
+}
+
+/* Animações (só para quem não pediu menos movimento) */
+@keyframes estrada-arraste {
+  to {
+    background-position-x: -68px;
+  }
+}
+
+@keyframes setas {
+
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes cutucar {
+
+  0%,
+  100% {
+    transform: translateX(var(--x));
+  }
+
+  40% {
+    transform: translateX(calc(var(--x) + 22px));
+  }
+
+  70% {
+    transform: translateX(calc(var(--x) + 8px));
+  }
+}
+
+@keyframes pulsar-escudo {
+  0% {
+    box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.45);
+  }
+
+  100% {
+    box-shadow: 0 0 0 14px rgba(46, 125, 50, 0);
+  }
+}
+
+@keyframes balancar {
+
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cartao {
+    animation: surgir 0.5s ease-out backwards;
+  }
+
+  .cartao:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .garantido {
+    animation: pulsar-escudo 2.4s ease-out 0.6s 3;
+  }
+
+  .arraste-estrada {
+    animation: estrada-arraste 1.4s linear infinite;
+  }
+
+  .arraste-texto i {
+    animation: setas 1.2s infinite;
+  }
+
+  .arraste-texto i:nth-of-type(2) {
+    animation-delay: 0.2s;
+  }
+
+  .arraste-texto i:nth-of-type(3) {
+    animation-delay: 0.4s;
+  }
+
+  .arraste[data-estado="parado"]:not(.arrastando) .arraste-truck {
+    animation: balancar 1.6s ease-in-out infinite;
+  }
+
+  .arraste:not(.arrastando) .arraste-truck,
+  .arraste:not(.arrastando) .arraste-preenche {
+    transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), width 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .arraste.dica .arraste-truck {
+    animation: cutucar 0.6s ease-in-out;
+  }
+
+  .arraste[data-estado="ok"] .arraste-bandeira {
+    animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s backwards;
+  }
+
+  .arraste[data-estado="ok"] .arraste-texto {
+    animation: aparecer 0.4s;
+  }
+}

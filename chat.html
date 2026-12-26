@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat – cargaAmérica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="chat.css">
+  <link rel="stylesheet" href="animacoes.css">
+</head>
+
+<body class="pagina-chat">
+
+  <!--Cabeçalho: nome do sistema + CHAT e botão voltar-->
+  <header class="topo">
+    <div class="container">
+      <div class="chat-marca">
+        <a class="logo" href="index.html" aria-label="cargaAmérica – início">
+          <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+            <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20" />
+            <path d="M23 8h7l6 6v4H23z" fill="#fff" />
+            <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+            <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+          </svg>
+          <span>carga<b>América</b></span>
+        </a>
+        <span class="chat-titulo">CHAT</span>
+      </div>
+      <a class="btn btn-contorno" href="menu-motorista.html" id="voltar">Voltar</a>
+    </div>
+  </header>
+
+  <!--Dados da carga em conversa-->
+  <div class="chat-info" id="chat-info" hidden>
+    <span class="avatar-chat" id="info-avatar" aria-hidden="true"></span>
+    <div>
+      <strong id="info-nome"></strong>
+      <small id="info-carga"></small>
+    </div>
+  </div>
+
+  <!--Mensagens-->
+  <main class="chat-lista" id="lista" role="log" aria-live="polite" aria-label="Mensagens da conversa" tabindex="0">
+  </main>
+
+  <!--Quando não há carga escolhida-->
+  <div class="chat-vazio" id="sem-carga" hidden>
+    <div>
+      <h2>Chat indisponível</h2>
+      <p>O chat é liberado quando o motorista escolhe uma carga. Escolha uma carga no menu para conversar com a empresa.
+      </p>
+      <a class="btn btn-laranja" href="menu-motorista.html">Ir para as cargas</a>
+    </div>
+  </div>
+
+  <!--Escrever mensagem-->
+  <footer class="chat-rodape" id="rodape">
+    <div class="atalhos" id="atalhos" aria-label="Respostas rápidas"></div>
+    <form class="chat-form" id="form-chat" autocomplete="off">
+      <label class="so-leitor" for="texto">Escreva sua mensagem</label>
+      <textarea id="texto" rows="1" maxlength="1000" placeholder="Escreva sua mensagem…" enterkeyhint="send"></textarea>
+      <button class="btn btn-laranja" type="submit" id="enviar" disabled>Enviar</button>
+    </form>
+  </footer>
+
+  <script src="chat.js"></script>
+</body>
+
+</html>

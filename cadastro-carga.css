@@ -1,0 +1,71 @@
+/* cargaAmerica - estilos extras da tela de cadastro de carga (cadastro-carga.html)
+   Carregue DEPOIS do styles.css e do cadastro-empresa.css: o layout em etapas vem de lá. */
+
+.painel-cadastro textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio);
+  font: inherit;
+  color: var(--texto);
+  background: var(--branco);
+  resize: vertical;
+  margin-bottom: 1rem;
+}
+
+.painel-cadastro textarea:focus {
+  border-color: var(--marinho-500);
+  outline: 2px solid var(--marinho-500);
+}
+
+.grade-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.campo-condicional {
+  padding: 1rem 1rem 0;
+  margin-bottom: 1rem;
+  background: var(--laranja-100);
+  border-left: 5px solid var(--laranja-500);
+  border-radius: var(--raio);
+}
+
+.cad-form>fieldset>.rotulo-grupo+.grade {
+  margin-bottom: 0.4rem;
+}
+
+.resumo-carga {
+  margin: 0 0 1.4rem;
+  padding: 1rem 1.2rem;
+  background: var(--fundo);
+  border-left: 5px solid var(--laranja-500);
+  border-radius: var(--raio);
+  display: grid;
+  gap: 0.5rem;
+}
+
+.resumo-carga div {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.8rem;
+}
+
+.resumo-carga dt {
+  font-weight: 700;
+  color: var(--marinho-700);
+}
+
+.resumo-carga dd {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .grade-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo-carga div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de motorista – cargaAmérica</title>
+  <meta name="description" content="Cadastre-se como motorista no cargaAmérica, registre seu caminhão e encontre cargas em toda a América do Sul.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cadastro-empresa.css">
+  <link rel="stylesheet" href="cadastro-motorista-etapas.css">
+  <link rel="stylesheet" href="animacoes.css">
+</head>
+<body class="pagina-cadastro">
+
+<!--Cabeçalho da página-->
+<header class="topo">
+  <div class="container">
+    <a class="logo" href="index.html" aria-label="cargaAmérica – início">
+      <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+        <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20"/>
+        <path d="M23 8h7l6 6v4H23z" fill="#fff"/>
+        <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+        <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+      </svg>
+      <span>carga<b>América</b></span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a class="btn btn-laranja" href="index.html">Voltar ao início</a>
+    </nav>
+  </div>
+</header>
+
+<!--Corpo da página-->
+<main class="container cad-layout">
+  <aside class="cad-lateral">
+    <h1>Cadastre-se como motorista</h1>
+    <p>Encontre cargas em todo o continente e viaje com o pagamento garantido.</p>
+    <ul>
+      <li>Veja as cargas disponíveis em um mapa e escolha a melhor para você</li>
+      <li>Receba o frete com pagamento garantido pela plataforma</li>
+      <li>Siga o trajeto no GPS e fale com a empresa pelo chat</li>
+    </ul>
+  </aside>
+
+  <section class="cad-conteudo" aria-labelledby="cad-titulo">
+    <h2 id="cad-titulo" class="so-leitor">Formulário de cadastro do motorista</h2>
+
+    <!--Etapas do cadastro-->
+    <ol class="etapas" aria-label="Etapas do cadastro">
+      <li class="ativa" data-etapa="1" aria-current="step"><span>1</span> Motorista</li>
+      <li data-etapa="2"><span>2</span> Veículo</li>
+    </ol>
+
+    <form class="painel-cadastro cad-form" id="form-motorista" novalidate>
+
+      <!-- Etapa 1: motorista -->
+      <fieldset class="etapa-form" data-etapa="1">
+        <legend>Dados do motorista</legend>
+
+        <!--Foto do motorista-->
+        <div class="foto-campo">
+          <div class="foto-previa">
+            <span id="foto-vazia">Sem foto</span>
+            <img id="foto-img" alt="Prévia da sua foto" hidden>
+          </div>
+          <div>
+            <label for="m-foto">Foto do rosto (JPG ou PNG, até 5 MB)</label>
+            <input id="m-foto" name="foto" type="file" accept="image/jpeg,image/png" required>
+          </div>
+        </div>
+
+        <!--Dados pessoais-->
+        <h3 class="subtitulo-etapa">Dados pessoais</h3>
+        <div class="grade">
+          <div><label for="m-nome">Nome</label><input id="m-nome" name="nome" type="text" autocomplete="given-name" placeholder="Informe o seu nome" required></div>
+          <div><label for="m-sobrenome">Sobrenome</label><input id="m-sobrenome" name="sobrenome" type="text" autocomplete="family-name" placeholder="Informe o seu sobrenome" required></div>
+          <div><label for="m-cpf">CPF</label><input id="m-cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required></div>
+        </div>
+
+        <!--Habilitação-->
+        <h3 class="subtitulo-etapa">Habilitação</h3>
+        <div class="grade">
+          <div><label for="m-cnh">Número da CNH</label><input id="m-cnh" name="cnh" type="text" inputmode="numeric" maxlength="11" pattern="\d{11}" title="Digite os 11 números da CNH" placeholder="11 números" required></div>
+          <div><label for="m-validade">Validade da CNH</label><input id="m-validade" name="validade_cnh" type="date" required></div>
+        </div>
+
+        <!--Acesso à conta-->
+        <h3 class="subtitulo-etapa">Acesso à conta</h3>
+        <div class="grade">
+          <div class="campo-largo"><label for="m-email">E-mail</label><input id="m-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required></div>
+          <div><label for="m-senha">Senha (mínimo 8 caracteres)</label><input id="m-senha" name="senha" type="password" minlength="8" autocomplete="new-password" required></div>
+          <div><label for="m-senha2">Repita a senha</label><input id="m-senha2" type="password" minlength="8" autocomplete="new-password" required></div>
+        </div>
+      </fieldset>
+
+      <!-- Etapa 2: veículo -->
+      <fieldset class="etapa-form" data-etapa="2" hidden>
+        <legend>Dados do veículo</legend>
+        <p class="nota-campo">Informe o caminhão que você vai usar nos fretes.</p>
+        <div class="grade">
+          <div><label for="v-placa">Placa</label><input id="v-placa" name="placa" type="text" maxlength="7" pattern="[A-Z]{3}[0-9][A-Z0-9][0-9]{2}" title="Use o formato ABC1234 ou ABC1D23" placeholder="ABC1D23" autocomplete="off" required></div>
+          <div><label for="v-tipo">Tipo de veículo</label>
+            <select id="v-tipo" name="tipo" required>
+              <option value="">Selecione</option>
+              <option>Carreta baú</option>
+              <option>Carreta frigorífica</option>
+              <option>Graneleiro</option>
+              <option>Prancha</option>
+              <option>Outro</option>
+            </select></div>
+          <div class="campo-largo"><label for="v-modelo">Marca e modelo</label><input id="v-modelo" name="marca_modelo" type="text" placeholder="Ex.: Scania R 450" required></div>
+          <div><label for="v-ano">Ano de fabricação</label><input id="v-ano" name="ano" type="number" min="1950" max="2027" step="1" placeholder="Ex.: 2020" required></div>
+          <div><label for="v-eixos">Número de eixos (total)</label><input id="v-eixos" name="eixos" type="number" min="2" max="11" step="1" placeholder="Ex.: 5" required></div>
+          <div><label for="v-capacidade">Capacidade de carga</label><input id="v-capacidade" name="capacidade" type="number" min="0.1" step="any" placeholder="Ex.: 27" required></div>
+          <div><label for="v-unidade">Unidade</label>
+            <select id="v-unidade" name="unidade"><option value="t">Toneladas (t)</option><option value="kg">Quilos (kg)</option></select></div>
+        </div>
+        <label class="termo"><input type="checkbox" id="termos" required> Li e aceito os termos de uso e a política de privacidade.</label>
+      </fieldset>
+
+      <p class="aviso-form" id="cad-aviso" role="alert"></p>
+      <div class="cad-acoes">
+        <button class="btn btn-cancelar" type="button" id="voltar" hidden>Voltar</button>
+        <button class="btn btn-laranja" type="button" id="avancar">Continuar</button>
+      </div>
+    </form>
+
+    <!--Parte para navegar entre as telas-->
+    <p class="tem-login" id="tem-login">Já possui login? <a href="login.html">Fazer Login.</a></p>
+
+    <div class="cad-sucesso" id="sucesso" hidden tabindex="-1">
+      <h2>Cadastro enviado!</h2>
+      <p id="sucesso-msg"></p>
+      <div class="acoes-sucesso">
+        <a class="btn btn-laranja" href="login.html">Fazer login</a>
+        <a class="btn btn-cancelar" href="index.html">Voltar ao início</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!--Rodapé-->
+<footer class="rodape">
+  <div class="container">
+    <span>© 2026 cargaAmérica. Todos os direitos reservados.</span>
+    <nav aria-label="Rodapé"><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">Contato</a></nav>
+  </div>
+</footer>
+
+<script src="cadastro-motorista.js"></script>
+</body>
+</html>

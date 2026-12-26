@@ -1,0 +1,38 @@
+/* Complementa o styles.css na tela de login */
+.pagina-login main {
+  display: grid;
+  align-items: center;
+}
+
+.pagina-login main .secao {
+  background: transparent;
+}
+
+.pagina-login .estreito {
+  max-width: 440px;
+}
+
+.pagina-login h1 {
+  font-size: 1.8rem;
+}
+
+.pagina-login .painel-cadastro .btn {
+  width: 100%;
+}
+
+.sem-cadastro {
+  margin-top: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borda);
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.sem-cadastro a {
+  color: var(--marinho-700);
+  font-weight: 700;
+}
+
+.sem-cadastro a:hover {
+  color: var(--laranja-600);
+}

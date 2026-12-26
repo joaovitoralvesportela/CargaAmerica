@@ -1,0 +1,180 @@
+/* cargaAmerica - animações compartilhadas das telas.
+   Carregue DEPOIS do styles.css. Reaproveita os keyframes dele (entrar, pop, aparecer). */
+
+@keyframes chegar {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+
+@keyframes sacudir {
+  25% {
+    transform: translateX(-3px) rotate(-4deg);
+  }
+
+  75% {
+    transform: translateX(3px) rotate(4deg);
+  }
+}
+
+@keyframes tremer-campo {
+
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Troca de página suave: o cabeçalho fica parado e o conteúdo some e aparece.
+     Funciona em navegadores recentes e quando o site é aberto por um servidor (não por file://). */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .topo {
+    view-transition-name: topo;
+  }
+
+  /* Caminhão do logotipo chega ao carregar e balança ao passar o mouse */
+  .logo svg {
+    animation: chegar 0.7s ease-out backwards;
+  }
+
+  .logo:hover svg {
+    animation: sacudir 0.4s ease-in-out;
+  }
+
+  /* Telas de login e cadastro do motorista e do veículo: o cartão entra campo a campo */
+  .pagina-motorista .painel-cadastro>* {
+    animation: entrar 0.5s ease-out backwards;
+    animation-delay: calc(0.1s + var(--i, 0) * 60ms);
+  }
+
+  .pagina-motorista .painel-cadastro> :nth-child(1) {
+    --i: 0;
+  }
+
+  .pagina-motorista .painel-cadastro> :nth-child(2) {
+    --i: 1;
+  }
+
+  .pagina-motorista .painel-cadastro> :nth-child(3) {
+    --i: 2;
+  }
+
+  .pagina-motorista .painel-cadastro> :nth-child(4) {
+    --i: 3;
+  }
+
+  .pagina-motorista .painel-cadastro> :nth-child(5) {
+    --i: 4;
+  }
+
+  .pagina-motorista .painel-cadastro> :nth-child(6) {
+    --i: 5;
+  }
+
+  .pagina-motorista .painel-cadastro> :nth-child(7) {
+    --i: 6;
+  }
+
+  .pagina-motorista .painel-cadastro> :nth-child(8) {
+    --i: 7;
+  }
+
+  .pagina-motorista .painel-cadastro> :nth-child(9) {
+    --i: 8;
+  }
+
+  .pagina-motorista .painel-cadastro> :nth-child(n+10) {
+    --i: 9;
+  }
+
+  /* Campos: brilho ao focar e retorno visual ao validar */
+  .painel-cadastro input,
+  .painel-cadastro select {
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .painel-cadastro input:focus,
+  .painel-cadastro select:focus {
+    box-shadow: 0 0 0 4px rgba(27, 66, 120, 0.18);
+  }
+
+  .painel-cadastro input:not([type="checkbox"]):not([type="radio"]):user-invalid,
+  .painel-cadastro select:user-invalid {
+    border-color: #b3261e;
+    animation: tremer-campo 0.35s;
+  }
+
+  .painel-cadastro input:not([type="checkbox"]):not([type="radio"]):user-valid {
+    border-color: #2e7d32;
+  }
+
+  /* Foto do motorista: a prévia aparece com um "pop" */
+  #foto-img:not([hidden]) {
+    animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .foto-previa {
+    transition: border-color 0.2s;
+  }
+
+  .foto-previa:hover {
+    border-color: var(--laranja-500);
+  }
+
+  /* Cadastro da empresa: cada etapa entra suave e o número da etapa atual pulsa */
+  .etapa-form:not([hidden]) {
+    animation: entrar 0.35s ease-out;
+  }
+
+  .etapas li {
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+
+  .etapas li.ativa span {
+    animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .cad-sucesso:not([hidden]) {
+    animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  /* Mensagens de aviso aparecem em vez de surgir de repente */
+  .aviso-form:not(:empty) {
+    animation: entrar 0.3s ease-out;
+  }
+
+  /* Botões respondem ao clique */
+  .btn:active {
+    scale: 0.97;
+  }
+
+  /* Links de navegação com sublinhado que desliza */
+  .sem-cadastro a,
+  .tem-login a {
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.25s ease, color 0.2s;
+  }
+
+  .sem-cadastro a:hover,
+  .tem-login a:hover,
+  .sem-cadastro a:focus-visible,
+  .tem-login a:focus-visible {
+    background-size: 100% 2px;
+  }
+
+  .rodape a {
+    transition: color 0.2s;
+  }
+}

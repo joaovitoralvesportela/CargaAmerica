@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cargaAmérica – Fretes de caminhão em toda a América do Sul</title>
+  <meta name="description" content="Contrate fretes rodoviários entre os 12 países da América do Sul. Acompanhe a carga e receba com segurança.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animacoes.css">
+</head>
+<body>
+
+<!--Cabeçalho do site-->
+<header class="topo">
+  <div class="container">
+    <a class="logo" href="#inicio" aria-label="cargaAmérica – início">
+      <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+        <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20"/>
+        <path d="M23 8h7l6 6v4H23z" fill="#fff"/>
+        <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+        <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+      </svg>
+      <span>carga<b>América</b></span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#cobertura">Cobertura</a>
+      <a href="#corredores">Rotas</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#frota">Caminhões</a>
+      <a class="btn btn-contorno" href="#cadastro">Acessar</a>
+    </nav>
+  </div>
+</header>
+
+<!--Corpo principal do site-->
+<main id="inicio">
+  <!--Primeira seção do código-->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <h1>Seu frete chega a qualquer ponto da América do Sul.</h1>
+        <p class="lead">Conectamos quem tem carga a transportadoras e motoristas verificados nos 12 países do continente, com propostas rápidas e rastreamento até a entrega.</p>
+        <div class="acoes">
+          <a class="btn btn-laranja" href="cadastro-empresa.html">Sou transportador</a>
+        </div>
+      </div>
+        <svg class="rota-svg" viewBox="0 0 480 90" role="img" aria-label="Rota de Fortaleza a Santiago passando por São Paulo e Buenos Aires">
+          <path d="M20 60 H150 L220 30 H330 L460 60" fill="none" stroke="#3a5f95" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+          <path class="rota-linha" pathLength="100" d="M20 60 H150 L220 30 H330 L460 60" fill="none" stroke="#f47b20" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="no" style="--d:.5s"><circle cx="20" cy="60" r="8" fill="#fff"/><circle cx="20" cy="60" r="4" fill="#f47b20"/><text x="30" y="85">Fortaleza</text></g>
+          <g class="no" style="--d:1.2s"><circle cx="150" cy="60" r="8" fill="#fff"/><circle cx="150" cy="60" r="4" fill="#f47b20"/><text x="150" y="85">São Paulo</text></g>
+          <g class="no" style="--d:2.1s"><circle cx="330" cy="30" r="8" fill="#fff"/><circle cx="330" cy="30" r="4" fill="#f47b20"/><text x="330" y="12">Buenos Aires</text></g>
+          <g class="no" style="--d:2.8s"><circle cx="460" cy="60" r="8" fill="#fff"/><circle cx="460" cy="60" r="4" fill="#f47b20"/><text x="450" y="85">Santiago</text></g>
+          <g class="camiao" visibility="hidden" aria-hidden="true">
+            <set attributeName="visibility" to="visible" begin="3.4s" fill="freeze"/>
+            <animateMotion dur="9s" begin="3.4s" repeatCount="indefinite" path="M20 60 H150 L220 30 H330 L460 60"/>
+            <g transform="translate(0,-6)">
+              <rect x="-11" y="-8" width="14" height="10" rx="1.5" fill="#f47b20"/>
+              <path d="M4 -4h5l4 4v4H4z" fill="#fff"/>
+              <circle cx="-6" cy="4" r="2.6" fill="#071a33" stroke="#fff" stroke-width="1"/>
+              <circle cx="8" cy="4" r="2.6" fill="#071a33" stroke="#fff" stroke-width="1"/>
+            </g>
+          </g>
+        </svg>
+    </div>
+  </section>
+  
+  <!--Segunda seção do código-->
+  <section class="secao cinza" id="cobertura">
+    <div class="container">
+      <h2>Cobertura em todos os 12 países da América do Sul</h2>
+      <p class="intro">Rotas terrestres entre as capitais e os principais polos industriais, portos e fronteiras do continente.</p>
+      <div class="paises">
+        <div class="pais base"><strong>Brasil</strong><span>Brasília · sede da operação</span></div>
+        <div class="pais"><strong>Argentina</strong><span>Buenos Aires</span></div>
+        <div class="pais"><strong>Bolívia</strong><span>Sucre · La Paz</span></div>
+        <div class="pais"><strong>Chile</strong><span>Santiago</span></div>
+        <div class="pais"><strong>Colômbia</strong><span>Bogotá</span></div>
+        <div class="pais"><strong>Equador</strong><span>Quito</span></div>
+        <div class="pais"><strong>Guiana</strong><span>Georgetown</span></div>
+        <div class="pais"><strong>Paraguai</strong><span>Assunção</span></div>
+        <div class="pais"><strong>Peru</strong><span>Lima</span></div>
+        <div class="pais"><strong>Suriname</strong><span>Paramaribo</span></div>
+        <div class="pais"><strong>Uruguai</strong><span>Montevidéu</span></div>
+        <div class="pais"><strong>Venezuela</strong><span>Caracas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!--Terceira seção do código-->
+  <section class="secao" id="corredores">
+    <div class="container">
+      <h2>Rotas mais procuradas</h2>
+      <p class="intro">Alguns dos corredores rodoviários com maior movimento de carga entre os países.</p>
+      <div class="tabela-wrap">
+        <table>
+          <thead><tr><th>Origem</th><th>Destino</th><th>Distância aproximada</th></tr></thead>
+          <tbody>
+            <tr><td>São Paulo (Brasil)</td><td>Buenos Aires (Argentina)</td><td>2.300 km</td></tr>
+            <tr><td>São Paulo (Brasil)</td><td>Santiago (Chile)</td><td>2.900 km</td></tr>
+            <tr><td>São Paulo (Brasil)</td><td>Assunção (Paraguai)</td><td>1.950 km</td></tr>
+            <tr><td>Porto Alegre (Brasil)</td><td>Montevidéu (Uruguai)</td><td>1.100 km</td></tr>
+            <tr><td>Buenos Aires (Argentina)</td><td>Santiago (Chile)</td><td>1.400 km</td></tr>
+            <tr><td>Lima (Peru)</td><td>Quito (Equador)</td><td>2.000 km</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">Distâncias estimadas por rodovia, apenas para referência. O valor final depende da carga, da fronteira e da época do ano.</p>
+    </div>
+  </section>
+
+  <!--Quarta seção do código-->
+  <section class="secao cinza" id="como-funciona">
+    <div class="container">
+      <h2>Como funciona</h2>
+      <ol class="passos">
+        <li><h3>Informe a carga</h3><p>Diga origem, destino, tipo e peso. Leva menos de dois minutos.</p></li>
+        <li><h3>Compare propostas</h3><p>Transportadoras verificadas enviam preço e prazo. Você escolhe a melhor.</p></li>
+        <li><h3>Acompanhe a viagem</h3><p>Veja onde o caminhão está e receba aviso em cada fronteira.</p></li>
+        <li><h3>Receba e confirme</h3><p>Confirme a entrega no sistema e o pagamento é liberado ao motorista.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!--Quinta seção do código-->
+  <section class="secao" id="frota">
+    <div class="container">
+      <h2>O caminhão certo para cada carga</h2>
+      <div class="frota">
+        <article class="veiculo"><h3>Carreta baú</h3><p>Carga seca e protegida da chuva, até 27 toneladas.</p></article>
+        <article class="veiculo"><h3>Carreta frigorífica</h3><p>Alimentos e medicamentos com temperatura controlada.</p></article>
+        <article class="veiculo"><h3>Graneleiro</h3><p>Grãos, fertilizantes e outros produtos a granel.</p></article>
+        <article class="veiculo"><h3>Prancha</h3><p>Máquinas, veículos e cargas de grande porte.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!--Sexta seção do código-->
+  <section class="secao cinza" id="cadastro">
+    <div class="container">
+      <h2>Acesse sua conta ou cadastre-se</h2>
+      <p class="intro">Motoristas e empresas entram ou se cadastram nos painéis abaixo. Administradores entram pelo botão de acesso.</p>
+
+      <!--Parte onde fica os botões-->
+      <div class="abas" role="tablist" aria-label="Tipo de acesso">
+        <button class="aba" role="tab" type="button" data-alvo="motorista" aria-selected="true">Motorista</button>
+        <button class="aba" role="tab" type="button" data-alvo="empresa" aria-selected="false">Empresa</button>
+        <button class="aba" role="tab" type="button" data-alvo="adm" aria-selected="false">Administrador</button>
+      </div>
+
+      <!--Parte de navegação das telas (Login motorista ,cadastro-motorista)-->
+      <div class="painel-cadastro painel-acesso" id="painel-motorista" role="tabpanel">
+        <h3>Acesso de motorista</h3>
+        <p class="sub">Entre para ver cargas e acompanhar suas viagens, ou faça o seu cadastro.</p>
+        <div class="acoes-acesso">
+          <a class="btn btn-laranja" href="login.html">Entrar como motorista</a>
+          <a class="btn btn-secundario" href="cadastro-motorista.html">Cadastrar motorista</a>
+        </div>
+      </div>
+
+      <!--Parte de navegação das telas (Login empresa , cadastro empresa)-->
+      <div class="painel-cadastro painel-acesso" id="painel-empresa" role="tabpanel" hidden>
+        <h3>Acesso de empresa</h3>
+        <p class="sub">Para embarcadoras e transportadoras. Entre com o CNPJ e a senha, ou faça o cadastro em quatro etapas.</p>
+        <div class="acoes-acesso">
+          <a class="btn btn-laranja" href="login-empresa.html">Entrar como empresa</a>
+          <a class="btn btn-secundario" href="cadastro-empresa.html">Cadastrar minha empresa</a>
+        </div>
+      </div>
+
+      <!--Parte de navegação das telas (Login do administrador)-->
+      <div class="painel-cadastro painel-acesso" id="painel-adm" role="tabpanel" hidden>
+        <h3>Acesso de administrador</h3>
+        <p class="restrito">Acesso restrito à equipe do cargaAmérica.</p>
+        <button class="btn btn-laranja" type="button" data-login="adm">Acessar como administrador</button>
+      </div>
+    </div>
+  </section>
+
+  <!--Setima seção do código (Ultima seção, com botão que leva para cadastrar empresa)-->
+  <section class="chamada" id="transportador">
+    <div class="container">
+      <div>
+        <h2>É motorista ou transportadora? Encontre cargas em todo o continente.</h2>
+        <p>Cadastre seus caminhões, receba pedidos de frete e volte para casa com a carroceria cheia.</p>
+      </div>
+      <a class="btn btn-laranja" href="cadastro-empresa.html">Cadastrar minha empresa</a>
+    </div>
+  </section>
+</main>
+
+<!--Rodapé do site(Adicionar informações para cada parte do rodapé)-->
+<footer class="rodape">
+  <div class="container">
+    <span>© 2026 cargaAmérica. Todos os direitos reservados.</span>
+    <nav aria-label="Rodapé"><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">Contato</a></nav>
+  </div>
+</footer>
+
+<!--Cria janela pop-up ou caixas de dialogos-->
+<!--que aparecem por cima do site-->
+<!--caixa de diálogo ou outro componente interativo-->
+<dialog id="login" aria-labelledby="login-titulo">
+  <form id="form-login">
+    <h3 id="login-titulo">Acessar</h3>
+    <label for="l-email">E-mail</label>
+    <input id="l-email" type="email" autocomplete="email" required>
+    <label for="l-senha">Senha</label>
+    <input id="l-senha" type="password" autocomplete="current-password" required>
+    <div class="login-acoes">
+      <button class="btn btn-laranja" type="submit">Entrar</button>
+      <button class="btn btn-cancelar" type="button" id="login-fechar">Cancelar</button>
+    </div>
+    <p class="aviso-form" id="login-aviso" role="status"></p>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

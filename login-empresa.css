@@ -1,0 +1,183 @@
+/* Tela de login da empresa – usa as variáveis e os botões do styles.css */
+.pagina-login-empresa {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.pagina-login-empresa main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 3rem 0;
+  background: var(--fundo);
+}
+
+.login-card {
+  width: min(440px, 100% - 2.5rem);
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-top: 6px solid var(--laranja-500);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(11, 42, 82, 0.12);
+}
+
+/* Faixa com a estrada e o caminhão */
+.login-faixa {
+  position: relative;
+  height: 76px;
+  background: var(--marinho-700);
+  overflow: hidden;
+}
+
+.login-faixa::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 12px 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--laranja-500) 0 24px, transparent 24px 36px);
+}
+
+.mini-camiao {
+  position: absolute;
+  left: 1.8rem;
+  bottom: 20px;
+}
+
+/* Conteúdo */
+.login-corpo {
+  padding: 1.8rem;
+}
+
+.login-corpo h1 {
+  font-size: 1.8rem;
+  color: var(--marinho-700);
+}
+
+.login-corpo .sub {
+  color: var(--texto-suave);
+  margin: 0.3rem 0 1.4rem;
+}
+
+.login-corpo label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.login-corpo input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid var(--borda);
+  border-radius: var(--raio);
+  font: inherit;
+  color: var(--texto);
+  background: var(--branco);
+  margin-bottom: 1rem;
+}
+
+.login-corpo input:focus {
+  border-color: var(--marinho-500);
+  outline: 2px solid var(--marinho-500);
+}
+
+.login-corpo input[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.erro-campo {
+  margin: -0.6rem 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #b3261e;
+}
+
+.campo-senha {
+  position: relative;
+}
+
+.campo-senha input {
+  padding-right: 5.5rem;
+}
+
+.ver-senha {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--marinho-700);
+  font: 700 0.875rem var(--fonte-texto);
+  cursor: pointer;
+}
+
+.ver-senha:hover {
+  background: var(--laranja-100);
+}
+
+.login-corpo .btn {
+  width: 100%;
+}
+
+.login-corpo .btn:disabled {
+  opacity: 0.8;
+  cursor: wait;
+}
+
+.sem-cadastro {
+  margin-top: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borda);
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.sem-cadastro a {
+  color: var(--marinho-700);
+  font-weight: 700;
+}
+
+.sem-cadastro a:hover {
+  color: var(--laranja-600);
+}
+
+/* Animações (só para quem não pediu menos movimento) */
+@keyframes dirigir { from { left: -60px; } to { left: 100%; } }
+@keyframes tremer {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+@keyframes girar { to { transform: rotate(1turn); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .login-card { animation: entrar 0.5s ease-out backwards; }
+
+  /* Os campos entram um depois do outro */
+  .login-corpo > *,
+  .login-corpo > div { animation: entrar 0.5s ease-out backwards; animation-delay: calc(0.2s + var(--i, 0) * 70ms); }
+
+  /* Caminhão cruza a faixa e a estrada anda no sentido contrário */
+  .mini-camiao { animation: dirigir 6s linear infinite; }
+  .login-faixa::after { animation: estrada 3s linear infinite; }
+
+  .login-corpo input { transition: border-color 0.2s, outline-color 0.2s; }
+  .login-card.tremer { animation: tremer 0.4s ease-in-out; }
+
+  /* Botão ocupado enquanto confere os dados */
+  .login-corpo .btn[aria-busy="true"]::after {
+    content: "";
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-left: 0.6rem;
+    vertical-align: -0.1em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: girar 0.7s linear infinite;
+  }
+}

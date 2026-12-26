@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPS – cargaAmérica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="gps.css">
+  <link rel="stylesheet" href="animacoes.css">
+</head>
+<body class="pagina-gps" data-tema="escuro">
+
+<!--Cabeçalho: nome do sistema + GPS e botão voltar-->
+<header class="topo">
+  <div class="container">
+    <div class="gps-marca">
+      <a class="logo" href="index.html" aria-label="cargaAmérica – início">
+        <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+          <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20"/>
+          <path d="M23 8h7l6 6v4H23z" fill="#fff"/>
+          <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+          <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2"/>
+        </svg>
+        <span>carga<b>América</b></span>
+      </a>
+      <span class="gps-titulo">GPS</span>
+    </div>
+    <a class="btn btn-contorno" href="menu-motorista.html">Voltar</a>
+  </div>
+</header>
+
+<!--Área do GPS-->
+<main class="gps-mapa">
+  <div id="gps-mapa-el" aria-label="Mapa de navegação"></div>
+
+  <div class="manobra" id="manobra">
+    <div class="manobra-seta">
+      <svg id="manobra-seta" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M24 42V8M11 21 24 8l13 13" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <strong id="manobra-dist">—</strong>
+      <span id="manobra-texto">Calculando a rota…</span>
+      <small id="manobra-rua"></small>
+    </div>
+  </div>
+
+  <p class="etapa-chip" id="etapa-chip"></p>
+  <p class="gps-aviso" id="gps-aviso" role="status"></p>
+
+  <div class="chegada" id="chegada" hidden>
+    <h2 id="chegada-titulo"></h2>
+    <p id="chegada-texto"></p>
+    <button class="btn btn-laranja" type="button" id="chegada-ok"></button>
+  </div>
+
+  <div class="sem-viagem" id="sem-viagem" hidden>
+    <div>
+      <h2>Nenhuma viagem ativa</h2>
+      <p>Escolha uma carga no menu e clique em "Ir para a carga" para abrir o GPS.</p>
+      <a class="btn btn-laranja" href="menu-motorista.html">Ir para as cargas</a>
+    </div>
+  </div>
+</main>
+
+<!--Barra inferior: zoom, centralizar, dados da viagem e atalhos-->
+<footer class="gps-barra">
+  <div class="grupo">
+    <button class="gbtn" type="button" id="z-menos" aria-label="Diminuir o zoom">&minus;</button>
+    <button class="gbtn" type="button" id="z-mais" aria-label="Aumentar o zoom">+</button>
+    <button class="gbtn" type="button" id="z-centro" aria-label="Centralizar no caminhão" aria-pressed="true">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>
+    </button>
+  </div>
+
+  <dl class="dados">
+    <div><dt>Chegada</dt><dd id="d-chegada">--:--</dd></div>
+    <div><dt>Restante</dt><dd id="d-tempo">—</dd></div>
+    <div><dt>Distância</dt><dd id="d-dist">—</dd></div>
+    <div><dt>Velocidade</dt><dd id="d-vel">—</dd></div>
+  </dl>
+
+  <div class="grupo">
+    <button class="gbtn gbtn-txt" type="button" id="b-voz" aria-pressed="false">Voz</button>
+    <button class="gbtn gbtn-txt" type="button" id="b-tema" aria-pressed="false">Dia/Noite</button>
+    <button class="gbtn gbtn-txt" type="button" id="b-chat">Chat</button>
+    <button class="gbtn gbtn-txt" type="button" id="b-demo" title="Velocidade da simulação"></button>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="gps.js"></script>
+</body>
+</html>

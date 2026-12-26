@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastrar carga – cargaAmérica</title>
+  <meta name="description"
+    content="Cadastre sua carga, informe rota, peso e prazos e receba propostas de transportadoras na América do Sul.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cadastro-empresa.css">
+  <link rel="stylesheet" href="cadastro-carga.css">
+</head>
+
+<body class="pagina-cadastro">
+
+  <header class="topo">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="cargaAmérica – início">
+        <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+          <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20" />
+          <path d="M23 8h7l6 6v4H23z" fill="#fff" />
+          <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+          <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+        </svg>
+        <span>carga<b>América</b></span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a class="btn btn-laranja" href="index.html">Voltar ao início</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container cad-layout">
+    <aside class="cad-lateral">
+      <h1>Cadastrar carga</h1>
+      <p>Informe a rota, a carga e os prazos para receber propostas de transportadoras.</p>
+      <ul>
+        <li>Rotas entre os 12 países da América do Sul</li>
+        <li>Escolha o tipo de caminhão ideal para a sua carga</li>
+        <li>Documentos e exigências informados em um só lugar</li>
+      </ul>
+    </aside>
+
+    <section class="cad-conteudo" aria-labelledby="cad-titulo">
+      <h2 id="cad-titulo" class="so-leitor">Formulário de cadastro de carga</h2>
+      <ol class="etapas" aria-label="Etapas do cadastro">
+        <li class="ativa" data-etapa="1"><span>1</span> Rota</li>
+        <li data-etapa="2"><span>2</span> Carga</li>
+        <li data-etapa="3"><span>3</span> Caminhão</li>
+        <li data-etapa="4"><span>4</span> Revisão</li>
+      </ol>
+
+      <form class="painel-cadastro cad-form" id="form-carga" novalidate>
+
+        <!-- Etapa 1 -->
+        <fieldset class="etapa-form" data-etapa="1">
+          <legend>Rota e prazos</legend>
+          <p class="rotulo-grupo">Origem (coleta)</p>
+          <div class="grade">
+            <div><label for="po">País de origem</label><select id="po">
+                <option>Argentina</option>
+                <option>Bolívia</option>
+                <option>Brasil</option>
+                <option>Chile</option>
+                <option>Colômbia</option>
+                <option>Equador</option>
+                <option>Guiana</option>
+                <option>Paraguai</option>
+                <option>Peru</option>
+                <option>Suriname</option>
+                <option>Uruguai</option>
+                <option>Venezuela</option>
+              </select></div>
+            <div><label for="co">Cidade de origem</label><input id="co" type="text" required></div>
+            <div class="campo-largo"><label for="eo">Endereço de coleta (opcional)</label><input id="eo" type="text">
+            </div>
+          </div>
+          <p class="rotulo-grupo">Destino (entrega)</p>
+          <div class="grade">
+            <div><label for="pd">País de destino</label><select id="pd">
+                <option>Argentina</option>
+                <option>Bolívia</option>
+                <option>Brasil</option>
+                <option>Chile</option>
+                <option>Colômbia</option>
+                <option>Equador</option>
+                <option>Guiana</option>
+                <option>Paraguai</option>
+                <option>Peru</option>
+                <option>Suriname</option>
+                <option>Uruguai</option>
+                <option>Venezuela</option>
+              </select></div>
+            <div><label for="cd">Cidade de destino</label><input id="cd" type="text" required></div>
+            <div class="campo-largo"><label for="ed">Endereço de entrega (opcional)</label><input id="ed" type="text">
+            </div>
+          </div>
+          <p class="nota-campo" id="aviso-fronteira" hidden>Esta carga cruza fronteira. Na etapa 3 você informa os
+            documentos de transporte internacional.</p>
+          <div class="grade">
+            <div><label for="dcol">Data de coleta</label><input id="dcol" type="date" required></div>
+            <div><label for="dent">Entregar até</label><input id="dent" type="date" required></div>
+          </div>
+        </fieldset>
+
+        <!-- Etapa 2 -->
+        <fieldset class="etapa-form" data-etapa="2" hidden>
+          <legend>Dados da carga</legend>
+          <div class="grade">
+            <div class="campo-largo"><label for="desc">O que será transportado</label><input id="desc" type="text"
+                placeholder="Ex.: Peças automotivas em paletes" required></div>
+            <div><label for="tipo">Tipo de carga</label>
+              <select id="tipo">
+                <option value="seca">Carga seca</option>
+                <option value="refrigerada">Refrigerada</option>
+                <option value="granel">Granel</option>
+                <option value="perigosa">Carga perigosa</option>
+                <option value="excedente">Carga excedente</option>
+              </select>
+            </div>
+            <div><label for="peso">Peso total (toneladas)</label><input id="peso" type="number" min="0.1" step="0.1"
+                required></div>
+            <div><label for="volume">Volume (m³, opcional)</label><input id="volume" type="number" min="0" step="0.1">
+            </div>
+            <div><label for="qtdvol">Volumes ou paletes (opcional)</label><input id="qtdvol" type="number" min="1">
+            </div>
+            <div><label for="valor">Valor declarado da carga (opcional)</label><input id="valor" type="number" min="0"
+                step="0.01"></div>
+            <div><label for="moedav">Moeda</label><select id="moedav">
+                <option>USD</option>
+                <option>BRL</option>
+                <option>ARS</option>
+                <option>CLP</option>
+                <option>COP</option>
+                <option>PEN</option>
+                <option>UYU</option>
+                <option>PYG</option>
+              </select></div>
+          </div>
+
+          <div class="grade campo-condicional" data-para="refrigerada" hidden>
+            <div><label for="tmin">Temperatura mínima (°C)</label><input id="tmin" type="number" min="-40" max="30"
+                step="1"></div>
+            <div><label for="tmax">Temperatura máxima (°C)</label><input id="tmax" type="number" min="-40" max="30"
+                step="1"></div>
+          </div>
+          <div class="grade campo-condicional" data-para="perigosa" hidden>
+            <div class="campo-largo"><label for="onu">Número ONU do produto</label><input id="onu" type="text"
+                placeholder="Ex.: UN1203"></div>
+          </div>
+          <div class="grade grade-3 campo-condicional" data-para="excedente" hidden>
+            <div><label for="comp">Comprimento (m)</label><input id="comp" type="number" min="0" step="0.1"></div>
+            <div><label for="larg">Largura (m)</label><input id="larg" type="number" min="0" step="0.1"></div>
+            <div><label for="alt">Altura (m)</label><input id="alt" type="number" min="0" step="0.1"></div>
+          </div>
+
+          <p class="rotulo-grupo" id="rotulo-exig">Cuidados com a carga</p>
+          <div class="opcoes" role="group" aria-labelledby="rotulo-exig">
+            <label><input type="checkbox" name="exig" value="Carga frágil"> Carga frágil</label>
+            <label><input type="checkbox" name="exig" value="Não empilhável"> Não empilhável</label>
+            <label><input type="checkbox" name="exig" value="Exige seguro de carga"> Exige seguro de carga</label>
+            <label><input type="checkbox" name="exig" value="Exige rastreamento"> Exige rastreamento</label>
+          </div>
+        </fieldset>
+
+        <!-- Etapa 3 -->
+        <fieldset class="etapa-form" data-etapa="3" hidden>
+          <legend>Caminhão e condições</legend>
+          <div class="grade">
+            <div><label for="veic">Tipo de caminhão</label>
+              <select id="veic">
+                <option>Qualquer tipo adequado</option>
+                <option>Carreta baú</option>
+                <option>Carreta frigorífica</option>
+                <option>Graneleiro</option>
+                <option>Prancha</option>
+              </select>
+            </div>
+            <div><label for="qveic">Quantidade de caminhões</label><input id="qveic" type="number" min="1" value="1"
+                required></div>
+            <div><label for="frete">Valor oferecido pelo frete (opcional)</label><input id="frete" type="number" min="0"
+                step="0.01"></div>
+            <div><label for="moedaf">Moeda</label><select id="moedaf">
+                <option>USD</option>
+                <option>BRL</option>
+                <option>ARS</option>
+                <option>CLP</option>
+                <option>COP</option>
+                <option>PEN</option>
+                <option>UYU</option>
+                <option>PYG</option>
+              </select></div>
+            <div class="campo-largo"><label for="pagto">Forma de pagamento</label>
+              <select id="pagto">
+                <option>Transferência bancária</option>
+                <option>PIX</option>
+                <option>Boleto</option>
+                <option>Cartão</option>
+              </select>
+            </div>
+          </div>
+          <p class="rotulo-grupo" id="rotulo-docs">Documentos que você já tem</p>
+          <div class="opcoes" role="group" aria-labelledby="rotulo-docs">
+            <label><input type="checkbox" name="docs" value="Nota fiscal"> Nota fiscal</label>
+            <label><input type="checkbox" name="docs" value="MIC/DTA"> MIC/DTA</label>
+            <label><input type="checkbox" name="docs" value="CRT (transporte internacional)"> CRT (transporte
+              internacional)</label>
+            <label><input type="checkbox" name="docs" value="Certificado de origem"> Certificado de origem</label>
+          </div>
+          <label for="obs">Observações para a transportadora (opcional)</label>
+          <textarea id="obs" rows="4"
+            placeholder="Horário de coleta, restrições de acesso, contato no local..."></textarea>
+        </fieldset>
+
+        <!-- Etapa 4 -->
+        <fieldset class="etapa-form" data-etapa="4" hidden>
+          <legend>Revisão e contato</legend>
+          <dl class="resumo-carga" id="resumo-carga"></dl>
+          <div class="grade">
+            <div><label for="contato">Nome do contato</label><input id="contato" type="text" autocomplete="name"
+                required></div>
+            <div><label for="empresa">Empresa (opcional)</label><input id="empresa" type="text"
+                autocomplete="organization"></div>
+            <div><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required></div>
+            <div><label for="tel">Telefone com DDI</label><input id="tel" type="tel" autocomplete="tel"
+                placeholder="+55 85 90000-0000" required></div>
+          </div>
+          <label class="termo"><input type="checkbox" id="confirma" required> Confirmo que as informações da carga estão
+            corretas.</label>
+        </fieldset>
+
+        <p class="aviso-form" id="cad-aviso" role="alert"></p>
+        <div class="cad-acoes">
+          <button class="btn btn-cancelar" type="button" id="voltar" hidden>Voltar</button>
+          <button class="btn btn-laranja" type="button" id="avancar">Continuar</button>
+        </div>
+      </form>
+
+      <div class="cad-sucesso" id="sucesso" hidden tabindex="-1">
+        <h2>Carga cadastrada!</h2>
+        <p id="sucesso-msg"></p>
+        <a class="btn btn-laranja" href="cadastro-carga.html">Cadastrar outra carga</a>
+        <a class="btn btn-cancelar" href="index.html">Voltar ao início</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>© 2026 cargaAmérica. Todos os direitos reservados.</span>
+      <nav aria-label="Rodapé"><a href="#">Termos de uso</a><a href="#">Privacidade</a><a href="#">Contato</a></nav>
+    </div>
+  </footer>
+
+  <script src="cadastro-carga.js"></script>
+</body>
+
+</html>

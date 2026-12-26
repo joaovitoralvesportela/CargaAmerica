@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confirmar carga – cargaAmérica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="confirmar-carga.css">
+  <link rel="stylesheet" href="animacoes.css">
+</head>
+
+<body class="pagina-confirmar">
+
+  <!--Cabeçalho-->
+  <header class="topo">
+    <div class="container">
+      <div class="marca-pagina">
+        <a class="logo" href="index.html" aria-label="cargaAmérica – início">
+          <svg width="38" height="26" viewBox="0 0 38 26" aria-hidden="true">
+            <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20" />
+            <path d="M23 8h7l6 6v4H23z" fill="#fff" />
+            <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+            <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+          </svg>
+          <span>carga<b>América</b></span>
+        </a>
+        <span class="pagina-selo">CONFIRMAR</span>
+      </div>
+      <a class="btn btn-contorno" href="menu-motorista.html">Voltar</a>
+    </div>
+  </header>
+
+  <main class="confirmar container" id="conteudo">
+    <!--Resumo da carga-->
+    <section class="cartao" aria-labelledby="t-resumo">
+      <h1 id="t-resumo">Confirmar carga</h1>
+      <p class="empresa" id="c-empresa"></p>
+
+      <ol class="linha-trajeto">
+        <li>
+          <span class="ponto coleta" aria-hidden="true"></span>
+          <div><small>Coleta</small><strong id="c-origem"></strong><span id="c-coleta"></span></div>
+        </li>
+        <li>
+          <span class="ponto entrega" aria-hidden="true"></span>
+          <div><small>Entrega</small><strong id="c-destino"></strong><span id="c-entrega"></span></div>
+        </li>
+      </ol>
+
+      <dl class="fatos">
+        <div>
+          <dt>Distância da viagem</dt>
+          <dd id="c-dist"></dd>
+        </div>
+        <div>
+          <dt>Até a coleta</dt>
+          <dd id="c-ate-coleta"></dd>
+        </div>
+        <div>
+          <dt>Peso</dt>
+          <dd id="c-peso"></dd>
+        </div>
+        <div>
+          <dt>Tipo de carga</dt>
+          <dd id="c-tipo"></dd>
+        </div>
+      </dl>
+      <p class="nota-pequena">Distâncias e horários são estimativas.</p>
+    </section>
+
+    <!--Pagamento-->
+    <section class="cartao" aria-labelledby="t-pag">
+      <div class="garantido">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z" />
+          <path d="m8.5 12 2.5 2.5L15.5 10" />
+        </svg>
+        <div>
+          <h2 id="t-pag">Pagamento garantido</h2>
+          <p>A empresa já pagou. O valor fica retido pela plataforma e é liberado para você depois que a entrega for
+            confirmada.</p>
+        </div>
+      </div>
+
+      <dl class="valores">
+        <div>
+          <dt>Valor do frete</dt>
+          <dd id="v-frete"></dd>
+        </div>
+        <div>
+          <dt id="v-taxa-rotulo">Taxa da plataforma</dt>
+          <dd id="v-taxa"></dd>
+        </div>
+        <div class="total">
+          <dt>Você recebe</dt>
+          <dd id="v-recebe"></dd>
+        </div>
+      </dl>
+      <p class="nota-pequena" id="v-km"></p>
+
+      <ul class="regras">
+        <li><strong>Quando o valor é liberado</strong><span id="r-liberacao"></span></li>
+        <li><strong>Cancelamento</strong><span id="r-cancelamento"></span></li>
+        <li><strong>Tempo de espera</strong><span id="r-espera"></span></li>
+      </ul>
+    </section>
+  </main>
+
+  <!--Sem oferta escolhida-->
+  <div class="sem-oferta" id="sem-oferta" hidden>
+    <div>
+      <h2>Nenhuma carga para confirmar</h2>
+      <p>Escolha uma carga no menu e clique em "Ir para a carga".</p>
+      <a class="btn btn-laranja" href="menu-motorista.html">Ir para as cargas</a>
+    </div>
+  </div>
+
+  <!--Arraste o caminhão para aceitar-->
+  <footer class="confirmar-barra" id="barra">
+    <div class="arraste" id="arraste" data-estado="parado" style="--x: 0px">
+      <span class="arraste-preenche" aria-hidden="true"></span>
+      <span class="arraste-estrada" aria-hidden="true"></span>
+      <span class="arraste-texto" id="arraste-texto">Arraste para aceitar e iniciar a viagem <i
+          aria-hidden="true">›</i><i aria-hidden="true">›</i><i aria-hidden="true">›</i></span>
+      <span class="arraste-bandeira" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+          <path d="M6 3v18M6 4h12l-2.5 4 2.5 4H6" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <button class="arraste-truck" type="button" id="truck"
+        aria-label="Aceitar e iniciar a viagem. Arraste para a direita ou pressione Enter.">
+        <svg viewBox="0 0 38 26" width="44" height="30" aria-hidden="true">
+          <rect x="1" y="3" width="21" height="15" rx="2" fill="#f47b20" />
+          <path d="M23 8h7l6 6v4H23z" fill="#071a33" />
+          <circle cx="9" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+          <circle cx="29" cy="21" r="4" fill="#fff" stroke="#071a33" stroke-width="2" />
+        </svg>
+      </button>
+    </div>
+    <p class="arraste-dica" id="arraste-dica" role="status"></p>
+  </footer>
+
+  <script src="confirmar-carga.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+/* Complementa o cadastro-empresa.css na tela de cadastro do motorista (2 etapas).
+   Carregue DEPOIS do cadastro-empresa.css. Só acrescenta o que a tela da empresa não tem. */
+
+/* Duas etapas em vez de quatro */
+.etapas { grid-template-columns: repeat(2, 1fr); }
+.etapas li.feita span { background: var(--marinho-700); color: var(--branco); }
+
+/* Títulos de grupo dentro da etapa do motorista */
+.subtitulo-etapa {
+  margin: 1.4rem 0 0.7rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borda);
+  font-size: 1.1rem;
+  color: var(--marinho-700);
+}
+.foto-campo + .subtitulo-etapa { margin-top: 1rem; }
+
+/* Foto do motorista */
+.foto-campo { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+.foto-campo > div:last-child { flex: 1 1 240px; }
+.foto-previa {
+  width: 108px; height: 135px; display: grid; place-items: center; overflow: hidden;
+  border: 2px dashed var(--marinho-500); border-radius: var(--raio); background: var(--fundo);
+  color: var(--texto-suave); font-size: 0.875rem;
+}
+.foto-previa img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Link para quem já tem conta e botões da tela de sucesso */
+.tem-login { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--borda); text-align: center; color: var(--texto-suave); }
+.tem-login a { color: var(--marinho-700); font-weight: 700; }
+.tem-login a:hover { color: var(--laranja-600); }
+.acoes-sucesso { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
